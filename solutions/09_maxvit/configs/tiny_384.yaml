@@ -13,7 +13,7 @@ model:
   weight_decay: 0.05
   epochs: 10
   in_chans: 3
-  normalization: imagenet
+  normalization: tf
   resize_mode: crop-pad
   hflip_probability: 0.5
 training:
@@ -36,7 +36,7 @@ training:
   accumulation_steps: 4
   clip_grad: 1
   dropout: 0.2
-  normalization: imagenet
+  normalization: tf
   resize_mode: crop-pad
   amp_dtype: bfloat16
   sampling: uniform
