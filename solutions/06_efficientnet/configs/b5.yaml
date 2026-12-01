@@ -18,7 +18,7 @@ model:
   hflip_probability: 0.5
 training:
   epochs: 10
-  batch_size: 3
+  batch_size: 2
   valid_batch_size: 3
   workers: 8
   lr: 0.0001
@@ -27,13 +27,13 @@ training:
   image_size: 384
   max_images: 3
   log_every: 100
-  early_stopping_patience: 3
+  early_stopping_patience: 2
   optimizer: adamw
   weight_decay: 0.05
   group_decay: true
   warmup_epochs: 1
   model_ema_decay: 0.999
-  accumulation_steps: 6
+  accumulation_steps: 8
   clip_grad: 1
   dropout: 0.2
   normalization: imagenet
