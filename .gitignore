@@ -1,0 +1,29 @@
+# Local data and host-specific paths
+.env
+server/.env
+configs/data/*.yaml
+!configs/data/*.example.yaml
+
+# Training outputs and weights
+runs/
+outputs/
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.engine
+*.npz
+
+# Data and predictions
+data/
+predictions/
+test_results/
+
+# Python/editor
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.idea/
+.vscode/
