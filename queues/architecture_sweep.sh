@@ -3,10 +3,10 @@ set -uo pipefail
 ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 source "$ROOT/server/.env"
 STATUS="$CXR_OUTPUT_ROOT/architecture_sweep_status.tsv"
-LIMIT=${CXR_GPU_MEMORY_LIMIT_GIB:-21}
+LIMIT=${CXR_GPU_MEMORY_LIMIT_GIB:-22}
 mkdir -p "$CXR_OUTPUT_ROOT"
 printf 'time\tphase\tsolution\tconfig\tstatus\tdetail\n' > "$STATUS"
-declare -A PASSED
+declare -A PASSED SELECTED_BATCH SELECTED_ACCUMULATION
 record(){ printf '%s\t%s\t%s\t%s\t%s\t%s\n' "$(date --iso-8601=seconds)" "$1" "$2" "$3" "$4" "$5" | tee -a "$STATUS"; }
 model_name(){ "$CXR_PYTHON" - "$1" <<'PY'
 import sys,yaml
@@ -16,32 +16,45 @@ PY
 smoke_one(){
   local solution=$1 config=$2 key="$1/$2"
   local cfg="$ROOT/solutions/$solution/configs/$config.yaml"
-  record smoke "$solution" "$config" start ""
-  if ! CXR_SMOKE=1 bash "$ROOT/solutions/$solution/run.sh" "$cfg"; then
-    record smoke "$solution" "$config" fail training_error
-    return 1
-  fi
-  local model metrics peak
+  local model metrics peak micro accumulation smoke_dir
   model=$(model_name "$cfg")
+  smoke_dir="$CXR_OUTPUT_ROOT/smoke/$solution/$config"
   metrics="$CXR_OUTPUT_ROOT/smoke/$solution/$config/$model/metrics.csv"
-  if [[ ! -f "$metrics" ]]; then record smoke "$solution" "$config" fail missing_metrics; return 1; fi
-  peak=$("$CXR_PYTHON" - "$metrics" <<'PY'
+  for micro in 16 8 4 2 1; do
+    accumulation=$((16 / micro))
+    rm -rf "$smoke_dir"
+    record smoke "$solution" "$config" start "batch=$micro accumulation=$accumulation"
+    if ! CXR_SMOKE=1 bash "$ROOT/solutions/$solution/run.sh" "$cfg" \
+      --batch-size "$micro" --valid-batch-size "$micro" \
+      --accumulation-steps "$accumulation"; then
+      record smoke "$solution" "$config" retry "training_error batch=$micro next_smaller_batch=1"
+      continue
+    fi
+    if [[ ! -f "$metrics" ]]; then
+      record smoke "$solution" "$config" retry "missing_metrics batch=$micro next_smaller_batch=1"
+      continue
+    fi
+    peak=$("$CXR_PYTHON" - "$metrics" <<'PY'
 import csv,sys
 rows=list(csv.DictReader(open(sys.argv[1])))
 print(max(float(r['peak_gpu_mb']) for r in rows)/1024)
 PY
 )
-  if "$CXR_PYTHON" - "$peak" "$LIMIT" <<'PY'
+    if "$CXR_PYTHON" - "$peak" "$LIMIT" <<'PY'
 import sys
 raise SystemExit(0 if float(sys.argv[1]) < float(sys.argv[2]) else 1)
 PY
-  then
-    PASSED["$key"]=1
-    record smoke "$solution" "$config" ok "peak_gpu_gib=$peak"
-  else
-    record smoke "$solution" "$config" fail "gpu_cap_gib=$peak limit=$LIMIT"
-    return 1
-  fi
+    then
+      PASSED["$key"]=1
+      SELECTED_BATCH["$key"]=$micro
+      SELECTED_ACCUMULATION["$key"]=$accumulation
+      record smoke "$solution" "$config" ok "peak_gpu_gib=$peak batch=$micro accumulation=$accumulation"
+      return 0
+    fi
+    record smoke "$solution" "$config" retry "gpu_gib=$peak limit=$LIMIT batch=$micro next_smaller_batch=1"
+  done
+  record smoke "$solution" "$config" fail "all_batch_sizes_failed"
+  return 1
 }
 train_one(){
   local solution=$1 config=$2 key="$1/$2"
@@ -49,8 +62,12 @@ train_one(){
     record train "$solution" "$config" skip smoke_not_passed
     return 0
   fi
-  record train "$solution" "$config" start ""
-  if CXR_SMOKE=0 bash "$ROOT/solutions/$solution/run.sh" "$ROOT/solutions/$solution/configs/$config.yaml"; then
+  local micro=${SELECTED_BATCH[$key]} accumulation=${SELECTED_ACCUMULATION[$key]}
+  record train "$solution" "$config" start "batch=$micro accumulation=$accumulation"
+  if CXR_SMOKE=0 bash "$ROOT/solutions/$solution/run.sh" \
+    "$ROOT/solutions/$solution/configs/$config.yaml" \
+    --batch-size "$micro" --valid-batch-size "$micro" \
+    --accumulation-steps "$accumulation"; then
     record train "$solution" "$config" ok ""
   else
     record train "$solution" "$config" fail training_error
