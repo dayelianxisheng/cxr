@@ -624,6 +624,7 @@ def run_training(config: ModelConfig, build_model, argv: list[str] | None = None
         # not carry scientific meaning and necessarily change across hosts.
         resume_ignored = {
             "resume", "workers", "init_checkpoint", "allow_head_change",
+            "batch_size", "accumulation_steps",
             "train_csv", "valid_csv", "image_root", "output", "valid_batch_size",
         }
         for key in run_config:
