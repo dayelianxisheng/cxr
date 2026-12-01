@@ -616,6 +616,10 @@ def run_training(config: ModelConfig, build_model, argv: list[str] | None = None
         previous.setdefault("teacher_checkpoint_sha256", {})
         previous.setdefault("fixed_teacher_checkpoint_sha256", [])
         previous.setdefault("dataset_worker_rng", "legacy_shared_worker_stream")
+        # A memory fallback may change the physical microbatch while preserving
+        # the effective batch via gradient accumulation. ModelConfig mirrors the
+        # physical batch, so normalize that metadata before the strict check.
+        previous["model"]["batch_size"] = run_config["model"]["batch_size"]
         # These flags are used only for the one-time checkpoint import.  A true
         # resume loads the already-converted run checkpoint and must not repeat
         # (or require) them.
