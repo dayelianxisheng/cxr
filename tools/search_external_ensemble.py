@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import itertools
 import json
 from collections import Counter
@@ -124,6 +125,7 @@ def main() -> None:
     study_ids, labels = read_labels(args.labels)
     model_names, matrices = [], []
     rejected = []
+    fingerprints: dict[str, str] = {}
     for path in sorted(args.predictions.glob("*.npz")):
         archive = np.load(path, allow_pickle=True)
         if not {"study_ids", "probabilities"}.issubset(archive.files):
@@ -138,8 +140,17 @@ def main() -> None:
         if matrix.shape != (len(study_ids), 10):
             rejected.append({"path": str(path), "reason": f"shape {matrix.shape}"})
             continue
+        matrix = matrix[[index[study_id] for study_id in study_ids]]
+        fingerprint = hashlib.sha256(np.round(matrix, 10).tobytes()).hexdigest()
+        if fingerprint in fingerprints:
+            rejected.append({
+                "path": str(path),
+                "reason": f"exact duplicate of {fingerprints[fingerprint]}",
+            })
+            continue
+        fingerprints[fingerprint] = path.stem
         model_names.append(path.stem)
-        matrices.append(matrix[[index[study_id] for study_id in study_ids]])
+        matrices.append(matrix)
     if len(matrices) < 2:
         raise RuntimeError(f"need at least two valid models, found {len(matrices)}")
     predictions = np.stack(matrices)
