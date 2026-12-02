@@ -1,0 +1,50 @@
+{
+  "models": 18,
+  "studies": 1414,
+  "objective": "official_primary",
+  "audit": "legacy_* excluded; every retained file is one independently trained model",
+  "search": {
+    "pairs": "all 153 groups, positive 0.01 grid",
+    "triples": "all 816 groups on positive 0.1 grid; top 300 refined on 0.01 coordinate grid",
+    "quads": "all 3060 groups on positive 0.1 grid; top 500 refined on 0.01 coordinate grid"
+  },
+  "best_pair": {
+    "refined_0p01": 1,
+    "model_1": "01_convnext_baseline__base_448_rrc4__base_448_rrc4",
+    "weight_1": 0.7,
+    "model_2": "09_maxvit__tiny_384__tiny_384",
+    "weight_2": 0.3,
+    "macro_auc_10": 0.7757519707160586,
+    "macro_auc_9": 0.77303428274482,
+    "macro_ap_9": 0.4168338715322008,
+    "official_primary": 0.5949340771385104
+  },
+  "best_triple": {
+    "refined_0p01": 1,
+    "model_1": "01_convnext_baseline__base_448_rrc4__base_448_rrc4",
+    "weight_1": 0.63,
+    "model_2": "09_maxvit__tiny_384__tiny_384",
+    "weight_2": 0.18000000000000002,
+    "model_3": "11_regnet__regnety_8gf__regnety_8gf",
+    "weight_3": 0.18999999999999992,
+    "macro_auc_10": 0.7785661299152565,
+    "macro_auc_9": 0.7761510584377187,
+    "macro_ap_9": 0.4180912450828269,
+    "official_primary": 0.5971211517602728
+  },
+  "best_quad": {
+    "refined_0p01": 1,
+    "model_1": "01_convnext_baseline__base_448_rrc4__base_448_rrc4",
+    "weight_1": 0.59,
+    "model_2": "09_maxvit__tiny_384__tiny_384",
+    "weight_2": 0.13,
+    "model_3": "11_regnet__regnety_8gf__regnety_8gf",
+    "weight_3": 0.15000000000000002,
+    "model_4": "12_nfnet__nfnet_f0__nfnet_f0",
+    "weight_4": 0.13,
+    "macro_auc_10": 0.7794087688053135,
+    "macro_auc_9": 0.7769735132598516,
+    "macro_ap_9": 0.4195685543494842,
+    "official_primary": 0.598271033804668
+  }
+}
