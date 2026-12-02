@@ -36,6 +36,13 @@ invoke() {
 
 for config in "$SOLUTION"/configs/*.yaml; do
   name=$(basename "$config" .yaml)
+  if "$CXR_PYTHON" - "$ROOT/queues/convnext_methods_hosts.json" "$name" <<'PYHOST'
+import json,sys
+sys.exit(0 if sys.argv[2] in json.load(open(sys.argv[1]))['windows'] else 1)
+PYHOST
+  then
+    echo "[$(date -Is)] SKIP assigned to Windows $name"; continue
+  fi
   export CXR_TRAIN_CSV=/home/hzq/resource/data/datasets/cxr_national_final_20261201/manifests/train_manifest.csv
   export CXR_VALID_CSV=/home/hzq/resource/data/datasets/cxr_national_final_20261201/manifests/valid_manifest.csv
   extra=()

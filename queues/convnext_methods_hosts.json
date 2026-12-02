@@ -1,0 +1,3 @@
+{
+  "windows": ["03_strong_intensity", "04_small_erasing", "05_study_mixup", "06_view_dropout", "07_frontal_aux", "08_frontal_aux_drop", "09_single_dual", "10_ap_intensity", "15_patient_sampling", "16_source_sampling", "23_bce_sqrt_weight", "24_sqrt_sampling", "25_asl"]
+}

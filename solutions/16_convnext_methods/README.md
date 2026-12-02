@@ -81,3 +81,29 @@ bash queues/convnext_methods_20261203.sh
 PyTorch分配预算20GiB，额外保留1GiB给CUDA上下文，项目上限21GiB。
 仅OOM时物理batch减半、梯度累积倍增，保持有效batch16；其他错误直接停止并保留日志。
 已完成项跳过，存在last.pt的兼容运行恢复；烟雾检查输出到独立目录，不产生可复用训练checkpoint。
+
+### Windows / 103 split (2026-12-03)
+
+`queues/convnext_methods_hosts.json` assigns 13 independent augmentation and
+imbalance experiments to Windows. The remaining 15 stay on 103. Both hosts run
+serially; 103 retains the control/head-rebalance dependency and all CV folds.
+Windows uses its existing `cxr` Python environment and an isolated checkout.
+Original image bytes and labels are preserved. Remapped manifest paths point to
+`E:/data/datasets/cxr_methods_20261203`; all 46,013 files are checked against the
+103 SHA-256 audit and decoded before training. Training output goes to D:.
+
+Start the Windows queue with `queues/start_convnext_methods_windows.ps1`.
+It creates a current-user, limited-privilege scheduled task running
+`queues/convnext_methods_windows.ps1`; no open SSH/IDE window is needed after
+transfer. The queue waits for both data-transfer and pinned-weight markers,
+checks actual inputs, then smoke-tests each exact experiment before training.
+Batch starts at 16; only a measured CUDA OOM enables smaller microbatches with
+effective batch 16. On the 16 GB GPU, the allocator budget is 12 GiB (13 GiB
+project budget including CUDA context), leaving room for Windows desktop use.
+The 103 setting remains 21 GiB. Workers=4 on Windows, seed/split/optimizer and
+other scientific settings unchanged. Canonical UTF-8 log: 
+`D:/resource/outputs/cxr-methods-20261203/queue.log`.
+
+Transfer markers alone do not prove training has started. Check the first
+nonzero formal batch and GPU activity. Failed runs stop the queue; checkpoints
+are resumed only after the trainer validates configuration compatibility.
