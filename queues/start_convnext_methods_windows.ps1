@@ -1,4 +1,4 @@
-param([string]$Project = 'D:\resource\code\PythonCode\ArtificialIntelligence\competition\cxr-methods-20261203')
+param([string]$Project = 'E:\data\code\cxr-methods-20261203')
 $ErrorActionPreference = 'Stop'
 $name = 'CXR_ConvNeXt_Methods_20261203'
 $existing = Get-ScheduledTask -TaskName $name -ErrorAction SilentlyContinue

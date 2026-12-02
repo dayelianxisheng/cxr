@@ -1,8 +1,8 @@
 param(
-    [string]$Project = 'D:\resource\code\PythonCode\ArtificialIntelligence\competition\cxr-methods-20261203',
+    [string]$Project = 'E:\data\code\cxr-methods-20261203',
     [string]$Python = 'D:\resource\env\miniconda3\envs\cxr\python.exe',
     [string]$Data = 'E:\data\datasets\cxr_methods_20261203',
-    [string]$OutputRoot = 'D:\resource\outputs\cxr-methods-20261203',
+    [string]$OutputRoot = 'E:\data\outputs\cxr-methods-20261203',
     [switch]$PreflightOnly
 )
 $ErrorActionPreference = 'Stop'
@@ -44,7 +44,7 @@ try {
         Write-Log "[$(Get-Date -Format o)] WAIT original data transfer / pinned pretrained weight"
         Start-Sleep -Seconds 30
     }
-    if ((Get-PSDrive D).Free -lt 25GB) { throw 'Less than 25 GiB output disk space' }
+    if ((Get-PSDrive E).Free -lt 25GB) { throw 'Less than 25 GiB output disk space' }
     if ((Invoke-Logged @('-u', "$solution\verify_windows_data.py", '--data', $Data, '--out', "$OutputRoot\data_audit.json")) -ne 0) { throw 'data quality gate failed' }
     $names = (Get-Content "$Project\queues\convnext_methods_hosts.json" -Raw | ConvertFrom-Json).windows
     foreach ($name in $names) {

@@ -90,7 +90,7 @@ serially; 103 retains the control/head-rebalance dependency and all CV folds.
 Windows uses its existing `cxr` Python environment and an isolated checkout.
 Original image bytes and labels are preserved. Remapped manifest paths point to
 `E:/data/datasets/cxr_methods_20261203`; all 46,013 files are checked against the
-103 SHA-256 audit and decoded before training. Training output goes to D:.
+103 SHA-256 audit and decoded before training. Code, weight cache, and training output also go to E:.
 
 Start the Windows queue with `queues/start_convnext_methods_windows.ps1`.
 It creates a current-user, limited-privilege scheduled task running
@@ -102,7 +102,7 @@ effective batch 16. On the 16 GB GPU, the allocator budget is 12 GiB (13 GiB
 project budget including CUDA context), leaving room for Windows desktop use.
 The 103 setting remains 21 GiB. Workers=4 on Windows, seed/split/optimizer and
 other scientific settings unchanged. Canonical UTF-8 log: 
-`D:/resource/outputs/cxr-methods-20261203/queue.log`.
+`E:/data/outputs/cxr-methods-20261203/queue.log`.
 
 Transfer markers alone do not prove training has started. Check the first
 nonzero formal batch and GPU activity. Failed runs stop the queue; checkpoints
