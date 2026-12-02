@@ -66,7 +66,7 @@ for config in "$SOLUTION"/configs/*.yaml; do
       --train-csv "$smoke_train" --valid-csv "$CXR_VALID_CSV" --image-root / \
       --output "$attempt" --batch-size "$bs" --accumulation-steps "$accum" \
       --workers 4 --smoke-steps 2 --gpu-memory-limit-gib 21 "${extra[@]}"; then break; fi
-    if rg -qi 'CUDA out of memory|OutOfMemoryError' "$CXR_OUTPUT_ROOT/logs/$name/smoke_b${bs}.log" && (( bs > 1 )); then
+    if grep -Eqi 'CUDA out of memory|OutOfMemoryError' "$CXR_OUTPUT_ROOT/logs/$name/smoke_b${bs}.log" && (( bs > 1 )); then
       bs=$((bs / 2)); accum=$((16 / bs))
       echo "OOM fallback physical_batch=$bs accumulation=$accum effective_batch=16"
     else exit 1; fi
