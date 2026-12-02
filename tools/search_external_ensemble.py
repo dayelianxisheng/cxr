@@ -15,6 +15,9 @@ from sklearn.metrics import average_precision_score, roc_auc_score
 from sklearn.model_selection import RepeatedKFold
 
 
+OBJECTIVE = "official_primary"
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
     parser.add_argument("--predictions", type=Path, required=True)
@@ -24,6 +27,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--cv-repeats", type=int, default=5)
     parser.add_argument("--beam-width", type=int, default=200)
     parser.add_argument("--blend-steps", type=int, default=20)
+    parser.add_argument(
+        "--objective",
+        choices=("official_primary", "macro_auc_10"),
+        default="official_primary",
+    )
     return parser.parse_args()
 
 
@@ -73,6 +81,22 @@ def fast_binary_auc(labels: np.ndarray, scores: np.ndarray) -> float:
     return float(numerator / (positive_count * negative_count))
 
 
+def fast_average_precision(labels: np.ndarray, scores: np.ndarray) -> float:
+    """Exact non-interpolated AP, grouping tied scores like scikit-learn."""
+    labels = np.asarray(labels, dtype=np.int8)
+    scores = np.asarray(scores, dtype=np.float64)
+    order = np.argsort(-scores, kind="mergesort")
+    sorted_scores = scores[order]
+    sorted_labels = labels[order]
+    ends = np.flatnonzero(np.r_[sorted_scores[1:] != sorted_scores[:-1], True])
+    true_positives = np.cumsum(sorted_labels, dtype=np.float64)[ends]
+    predicted_positives = ends.astype(np.float64) + 1.0
+    precision = true_positives / predicted_positives
+    positive_count = true_positives[-1]
+    recall = true_positives / positive_count
+    return float(np.sum(np.diff(np.r_[0.0, recall]) * precision))
+
+
 def metrics(labels: np.ndarray, probabilities: np.ndarray, indices=None) -> dict[str, float]:
     if indices is None:
         indices = np.arange(len(labels))
@@ -96,7 +120,19 @@ def metrics(labels: np.ndarray, probabilities: np.ndarray, indices=None) -> dict
 
 
 def score(labels: np.ndarray, probabilities: np.ndarray, indices=None) -> float:
-    return float(np.nanmean(aucs(labels, probabilities, indices)))
+    if OBJECTIVE == "macro_auc_10":
+        return float(np.nanmean(aucs(labels, probabilities, indices)))
+    if indices is None:
+        indices = np.arange(len(labels))
+    class_auc = aucs(labels, probabilities, indices)[:9]
+    class_ap = []
+    for class_index in range(9):
+        y = labels[indices, class_index]
+        class_ap.append(
+            fast_average_precision(y, probabilities[indices, class_index])
+            if len(np.unique(y)) == 2 else np.nan
+        )
+    return 0.5 * (float(np.nanmean(class_auc)) + float(np.nanmean(class_ap)))
 
 
 def greedy_weights(
@@ -197,7 +233,9 @@ def write_csv(path: Path, rows: list[dict]) -> None:
 
 
 def main() -> None:
+    global OBJECTIVE
     args = parse_args()
+    OBJECTIVE = args.objective
     args.output.mkdir(parents=True, exist_ok=True)
     study_ids, labels = read_labels(args.labels)
     model_names, matrices = [], []
@@ -235,7 +273,7 @@ def main() -> None:
     single_rows = []
     for name, matrix in zip(model_names, predictions):
         single_rows.append({"model": name, **metrics(labels, matrix)})
-    single_rows.sort(key=lambda row: row["macro_auc_10"], reverse=True)
+    single_rows.sort(key=lambda row: row[args.objective], reverse=True)
     write_csv(args.output / "single_models.csv", single_rows)
 
     full_weights, full_search_score = greedy_weights(
@@ -297,7 +335,7 @@ def main() -> None:
             "weight_2": 1.0 - best[1],
             **metrics(labels, best[2]),
         })
-    pair_rows.sort(key=lambda row: row["macro_auc_10"], reverse=True)
+    pair_rows.sort(key=lambda row: row[args.objective], reverse=True)
     write_csv(args.output / "best_pairs.csv", pair_rows)
 
     pair_states = []
@@ -307,7 +345,7 @@ def main() -> None:
         group = (first, second)
         weights = np.asarray([row["weight_1"], row["weight_2"]], dtype=float)
         matrix = weights[0] * predictions[first] + weights[1] * predictions[second]
-        pair_states.append((group, weights, matrix, float(row["macro_auc_10"])))
+        pair_states.append((group, weights, matrix, float(row[args.objective])))
 
     triple_states = extend_beam(
         labels, predictions, pair_states, 3, args.beam_width, args.blend_steps
@@ -324,7 +362,7 @@ def main() -> None:
     report = {
         "models": len(model_names),
         "studies": len(study_ids),
-        "objective": "macro_auc_10",
+        "objective": args.objective,
         "best_single": single_rows[0],
         "best_pair": pair_rows[0],
         "best_triple": triple_rows[0] if triple_rows else None,
