@@ -1,0 +1,220 @@
+[
+  {
+    "name": "00_control",
+    "model_changes": {},
+    "training_changes": {}
+  },
+  {
+    "name": "01_pad_full",
+    "model_changes": {
+      "resize_mode": "pad-bicubic"
+    },
+    "training_changes": {
+      "resize_mode": "pad-bicubic",
+      "geometry": "legacy"
+    }
+  },
+  {
+    "name": "02_pad_mild",
+    "model_changes": {
+      "resize_mode": "pad-bicubic"
+    },
+    "training_changes": {
+      "resize_mode": "pad-bicubic",
+      "geometry": "conservative"
+    }
+  },
+  {
+    "name": "03_strong_intensity",
+    "model_changes": {},
+    "training_changes": {
+      "strong_intensity_augmentation": true,
+      "gamma_probability": 0.5
+    }
+  },
+  {
+    "name": "04_small_erasing",
+    "model_changes": {},
+    "training_changes": {
+      "erase_probability": 0.25
+    }
+  },
+  {
+    "name": "05_study_mixup",
+    "model_changes": {},
+    "training_changes": {
+      "mixup_alpha": 0.2
+    }
+  },
+  {
+    "name": "06_view_dropout",
+    "model_changes": {},
+    "training_changes": {
+      "auxiliary_view_dropout_probability": 0.3
+    }
+  },
+  {
+    "name": "07_frontal_aux",
+    "model_changes": {},
+    "training_changes": {
+      "image_auxiliary_weight": 0.1,
+      "image_auxiliary_scope": "frontal"
+    }
+  },
+  {
+    "name": "08_frontal_aux_drop",
+    "model_changes": {},
+    "training_changes": {
+      "image_auxiliary_weight": 0.1,
+      "image_auxiliary_scope": "frontal",
+      "auxiliary_view_dropout_probability": 0.3
+    }
+  },
+  {
+    "name": "09_single_dual",
+    "model_changes": {},
+    "training_changes": {
+      "single_image_dual_augmentation": true,
+      "same_view_consistency_weight": 0.1
+    }
+  },
+  {
+    "name": "10_ap_intensity",
+    "model_changes": {},
+    "training_changes": {
+      "ap_only_augmentation": true
+    }
+  },
+  {
+    "name": "11_class_view",
+    "model_changes": {
+      "head_type": "class_view_attention"
+    },
+    "training_changes": {
+      "head": "class_view_attention"
+    }
+  },
+  {
+    "name": "12_label_query",
+    "model_changes": {
+      "head_type": "label_query"
+    },
+    "training_changes": {
+      "head": "label_query"
+    }
+  },
+  {
+    "name": "13_cross_view",
+    "model_changes": {
+      "head_type": "cross_view"
+    },
+    "training_changes": {
+      "head": "cross_view"
+    }
+  },
+  {
+    "name": "14_chexfusion_lite",
+    "model_changes": {
+      "head_type": "chexfusion_lite"
+    },
+    "training_changes": {
+      "head": "chexfusion_lite"
+    }
+  },
+  {
+    "name": "15_patient_sampling",
+    "model_changes": {},
+    "training_changes": {
+      "sampling": "patient"
+    }
+  },
+  {
+    "name": "16_source_sampling",
+    "model_changes": {},
+    "training_changes": {
+      "sampling": "source",
+      "sampling_max_weight": 3.0
+    }
+  },
+  {
+    "name": "17_head_rebalance",
+    "model_changes": {},
+    "training_changes": {
+      "head_only": true,
+      "sampling": "sqrt-inverse",
+      "sampling_max_weight": 2.0,
+      "epochs": 3,
+      "warmup_epochs": 0,
+      "lr": 3e-05,
+      "head_lr": 0.0001
+    }
+  },
+  {
+    "name": "18_imagenet1k",
+    "model_changes": {
+      "timm_name": "convnext_base.fb_in1k"
+    },
+    "training_changes": {
+      "timm_name": "convnext_base.fb_in1k"
+    }
+  },
+  {
+    "name": "19_convnextv2",
+    "model_changes": {
+      "timm_name": "convnextv2_base.fcmae_ft_in22k_in1k_384"
+    },
+    "training_changes": {
+      "timm_name": "convnextv2_base.fcmae_ft_in22k_in1k_384"
+    }
+  },
+  {
+    "name": "20_regional_only",
+    "model_changes": {},
+    "training_changes": {}
+  },
+  {
+    "name": "21_added_only",
+    "model_changes": {},
+    "training_changes": {}
+  },
+  {
+    "name": "22_cv_fold0",
+    "model_changes": {},
+    "training_changes": {}
+  },
+  {
+    "name": "22_cv_fold1",
+    "model_changes": {},
+    "training_changes": {}
+  },
+  {
+    "name": "22_cv_fold2",
+    "model_changes": {},
+    "training_changes": {}
+  },
+  {
+    "name": "23_bce_sqrt_weight",
+    "model_changes": {},
+    "training_changes": {
+      "bce_pos_weight": "sqrt"
+    }
+  },
+  {
+    "name": "24_sqrt_sampling",
+    "model_changes": {},
+    "training_changes": {
+      "sampling": "sqrt-inverse",
+      "sampling_max_weight": 2.0
+    }
+  },
+  {
+    "name": "25_asl",
+    "model_changes": {},
+    "training_changes": {
+      "loss": "asl",
+      "asl_gamma_negative": 4.0,
+      "asl_gamma_positive": 1.0,
+      "asl_clip": 0.05
+    }
+  }
+]
