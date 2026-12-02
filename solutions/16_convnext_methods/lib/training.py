@@ -666,7 +666,7 @@ def run_training(config: ModelConfig, build_model, argv: list[str] | None = None
         budget = (args.gpu_memory_limit_gib - 1.0) * 1024**3
         if budget <= 0:
             raise ValueError("GPU budget too small")
-        torch.cuda.set_per_process_memory_fraction(min(1.0, budget / total), device)
+        torch.cuda.set_per_process_memory_fraction(min(1.0, budget / total), torch.cuda.current_device())
 
     hard_study_ids = _read_study_ids(args.jtt_hard_studies) if args.jtt_hard_studies else set()
     train_set = StudyDataset(
