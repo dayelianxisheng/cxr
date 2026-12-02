@@ -308,7 +308,7 @@ def run_training(config: ModelConfig, build_model, argv: list[str] | None = None
         default=config.normalization,
     )
     parser.add_argument(
-        "--resize-mode", choices=("pad", "stretch", "crop-pad"),
+        "--resize-mode", choices=("pad", "stretch", "crop-pad", "rrc"),
         default=config.resize_mode,
     )
     parser.add_argument("--gradient-checkpointing", action="store_true")

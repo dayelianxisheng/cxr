@@ -117,6 +117,28 @@ def make_transforms(image_size: int, train: bool, normalization: str = "gray",
                 antialias=True,
             )
         ]
+    elif resize_mode == "rrc":
+        if train:
+            steps = [
+                transforms.RandomResizedCrop(
+                    (image_size, image_size),
+                    scale=(0.9, 1.0),
+                    interpolation=transforms.InterpolationMode.BICUBIC,
+                    antialias=True,
+                )
+            ]
+        else:
+            # Deterministic counterpart of the train crop.  The modest 0.933
+            # crop fraction keeps validation close to the 0.9-1.0 train range.
+            resize_side = round(image_size / 0.933)
+            steps = [
+                transforms.Resize(
+                    resize_side,
+                    interpolation=transforms.InterpolationMode.BICUBIC,
+                    antialias=True,
+                ),
+                transforms.CenterCrop(image_size),
+            ]
     else:
         raise ValueError(f"unknown resize mode: {resize_mode}")
     if normalization == "imagenet":
