@@ -49,10 +49,28 @@ def aucs(labels: np.ndarray, probabilities: np.ndarray, indices=None) -> np.ndar
     for class_index in range(labels.shape[1]):
         y = labels[indices, class_index]
         values.append(
-            roc_auc_score(y, probabilities[indices, class_index])
+            fast_binary_auc(y, probabilities[indices, class_index])
             if len(np.unique(y)) == 2 else np.nan
         )
     return np.asarray(values, dtype=float)
+
+
+def fast_binary_auc(labels: np.ndarray, scores: np.ndarray) -> float:
+    """Exact Mann-Whitney AUC with average ranks for tied predictions."""
+    labels = np.asarray(labels, dtype=np.int8)
+    scores = np.asarray(scores, dtype=np.float64)
+    order = np.argsort(scores, kind="mergesort")
+    sorted_scores = scores[order]
+    sorted_labels = labels[order]
+    starts = np.flatnonzero(np.r_[True, sorted_scores[1:] != sorted_scores[:-1]])
+    counts = np.diff(np.r_[starts, len(sorted_scores)])
+    positives = np.add.reduceat(sorted_labels, starts).astype(np.float64)
+    negatives = counts - positives
+    negatives_before = np.cumsum(negatives) - negatives
+    numerator = np.sum(positives * (negatives_before + 0.5 * negatives))
+    positive_count = positives.sum()
+    negative_count = negatives.sum()
+    return float(numerator / (positive_count * negative_count))
 
 
 def metrics(labels: np.ndarray, probabilities: np.ndarray, indices=None) -> dict[str, float]:
@@ -78,7 +96,7 @@ def metrics(labels: np.ndarray, probabilities: np.ndarray, indices=None) -> dict
 
 
 def score(labels: np.ndarray, probabilities: np.ndarray, indices=None) -> float:
-    return metrics(labels, probabilities, indices)["macro_auc_10"]
+    return float(np.nanmean(aucs(labels, probabilities, indices)))
 
 
 def greedy_weights(
