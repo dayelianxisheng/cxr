@@ -3,13 +3,14 @@ param(
     [string]$Python = 'D:\resource\env\miniconda3\envs\cxr\python.exe',
     [string]$Data = 'E:\data\datasets\cxr_methods_20261203',
     [string]$OutputRoot = 'E:\data\outputs\cxr-methods-20261203',
+    [string]$AssetRoot = 'E:\data\code\cxr-methods-20261203',
     [switch]$PreflightOnly
 )
 $ErrorActionPreference = 'Stop'
 $env:PYTHONUTF8 = '1'
 $env:PYTHONUNBUFFERED = '1'
 $env:HF_HUB_OFFLINE = '1'
-$env:HF_HOME = "$Project\hf_cache"
+$env:HF_HOME = "$AssetRoot\hf_cache"
 $env:OMP_NUM_THREADS = '8'
 Set-Location -LiteralPath $Project
 New-Item -ItemType Directory -Force $OutputRoot | Out-Null
@@ -40,7 +41,7 @@ try {
     $solution = Join-Path $Project 'solutions\16_convnext_methods'
     if ((Invoke-Logged @('-u', "$solution\tests\test_methods.py")) -ne 0) { throw 'method tests failed' }
     if ($PreflightOnly) { Write-Log 'PREFLIGHT_ONLY_PASS'; exit 0 }
-    while (!(Test-Path "$Data\transfer_complete.txt") -or !(Test-Path "$Project\weights_ready.json")) {
+    while (!(Test-Path "$Data\transfer_complete.txt") -or !(Test-Path "$AssetRoot\weights_ready.json")) {
         Write-Log "[$(Get-Date -Format o)] WAIT original data transfer / pinned pretrained weight"
         Start-Sleep -Seconds 30
     }
