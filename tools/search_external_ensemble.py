@@ -22,6 +22,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--greedy-steps", type=int, default=50)
     parser.add_argument("--cv-repeats", type=int, default=5)
+    parser.add_argument("--beam-width", type=int, default=200)
+    parser.add_argument("--blend-steps", type=int, default=20)
     return parser.parse_args()
 
 
@@ -109,6 +111,63 @@ def greedy_weights(
 
 def weighted_prediction(predictions: np.ndarray, weights: np.ndarray) -> np.ndarray:
     return np.tensordot(weights, predictions, axes=(0, 0))
+
+
+def extend_beam(
+    labels: np.ndarray,
+    predictions: np.ndarray,
+    states: list[tuple[tuple[int, ...], np.ndarray, np.ndarray, float]],
+    target_size: int,
+    beam_width: int,
+    blend_steps: int,
+) -> list[tuple[tuple[int, ...], np.ndarray, np.ndarray, float]]:
+    """Add one model to each retained ensemble and keep diverse best states."""
+    best_by_group: dict[
+        tuple[int, ...], tuple[tuple[int, ...], np.ndarray, np.ndarray, float]
+    ] = {}
+    blend_grid = np.linspace(0.0, 1.0, blend_steps + 1)[1:-1]
+    for group, group_weights, matrix, _ in states:
+        members = set(group)
+        for new_index in range(predictions.shape[0]):
+            if new_index in members:
+                continue
+            ordered = tuple(sorted((*group, new_index)))
+            best_value = -np.inf
+            best_matrix = None
+            best_weights = None
+            for new_weight in blend_grid:
+                candidate = (1.0 - new_weight) * matrix + new_weight * predictions[new_index]
+                value = score(labels, candidate)
+                if value > best_value:
+                    weight_map = {
+                        index: float(weight * (1.0 - new_weight))
+                        for index, weight in zip(group, group_weights)
+                    }
+                    weight_map[new_index] = float(new_weight)
+                    best_value = value
+                    best_matrix = candidate
+                    best_weights = np.asarray([weight_map[index] for index in ordered])
+            state = (ordered, best_weights, best_matrix, float(best_value))
+            previous = best_by_group.get(ordered)
+            if previous is None or state[3] > previous[3]:
+                best_by_group[ordered] = state
+    return sorted(best_by_group.values(), key=lambda state: state[3], reverse=True)[:beam_width]
+
+
+def beam_rows(
+    states: list[tuple[tuple[int, ...], np.ndarray, np.ndarray, float]],
+    model_names: list[str],
+    labels: np.ndarray,
+) -> list[dict]:
+    rows = []
+    for group, weights, matrix, _ in states:
+        row = {}
+        for position, (index, weight) in enumerate(zip(group, weights), 1):
+            row[f"model_{position}"] = model_names[index]
+            row[f"weight_{position}"] = float(weight)
+        row.update(metrics(labels, matrix))
+        rows.append(row)
+    return rows
 
 
 def write_csv(path: Path, rows: list[dict]) -> None:
@@ -223,30 +282,26 @@ def main() -> None:
     pair_rows.sort(key=lambda row: row["macro_auc_10"], reverse=True)
     write_csv(args.output / "best_pairs.csv", pair_rows)
 
-    top_indices = [
-        model_names.index(row["model"]) for row in stability_rows[: min(8, len(model_names))]
-    ]
-    triple_rows = []
-    for group in itertools.combinations(top_indices, 3):
-        best = (-np.inf, None, None)
-        for a in np.linspace(0.0, 1.0, 11):
-            for b in np.linspace(0.0, 1.0 - a, round((1.0 - a) * 10) + 1):
-                c = 1.0 - a - b
-                matrix = a * predictions[group[0]] + b * predictions[group[1]] + c * predictions[group[2]]
-                value = score(labels, matrix)
-                if value > best[0]:
-                    best = (value, (float(a), float(b), float(c)), matrix)
-        triple_rows.append({
-            "model_1": model_names[group[0]],
-            "model_2": model_names[group[1]],
-            "model_3": model_names[group[2]],
-            "weight_1": best[1][0],
-            "weight_2": best[1][1],
-            "weight_3": best[1][2],
-            **metrics(labels, best[2]),
-        })
-    triple_rows.sort(key=lambda row: row["macro_auc_10"], reverse=True)
+    pair_states = []
+    for row in pair_rows[: args.beam_width]:
+        first = model_names.index(row["model_1"])
+        second = model_names.index(row["model_2"])
+        group = (first, second)
+        weights = np.asarray([row["weight_1"], row["weight_2"]], dtype=float)
+        matrix = weights[0] * predictions[first] + weights[1] * predictions[second]
+        pair_states.append((group, weights, matrix, float(row["macro_auc_10"])))
+
+    triple_states = extend_beam(
+        labels, predictions, pair_states, 3, args.beam_width, args.blend_steps
+    )
+    triple_rows = beam_rows(triple_states, model_names, labels)
     write_csv(args.output / "best_triples.csv", triple_rows)
+
+    quad_states = extend_beam(
+        labels, predictions, triple_states, 4, args.beam_width, args.blend_steps
+    )
+    quad_rows = beam_rows(quad_states, model_names, labels)
+    write_csv(args.output / "best_quads.csv", quad_rows)
 
     report = {
         "models": len(model_names),
@@ -255,6 +310,13 @@ def main() -> None:
         "best_single": single_rows[0],
         "best_pair": pair_rows[0],
         "best_triple": triple_rows[0] if triple_rows else None,
+        "best_quad": quad_rows[0] if quad_rows else None,
+        "combination_search": {
+            "pairs": "all model pairs, 0.02 weight grid",
+            "triples_and_quads": "beam expansion across all remaining models",
+            "beam_width": args.beam_width,
+            "blend_steps": args.blend_steps,
+        },
         "full_test_greedy": {
             "search_score": full_search_score,
             "metrics": full_metrics,
