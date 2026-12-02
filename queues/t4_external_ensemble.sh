@@ -5,11 +5,11 @@ ROOT=${CXR_T4_ROOT:-/root/autodl-tmp/cxr_t4_work}
 PYTHON=${CXR_T4_PYTHON:-/root/miniconda3/bin/python}
 CODE="$ROOT/code"
 MODELS="$ROOT/models"
-MANIFEST="$ROOT/data/cxr_test_512_t4/test_manifest.csv"
-IMAGE_ROOT="$ROOT/data/cxr_test_512_t4"
-LABELS="$ROOT/data/cxr_label_mapping_20261127/test_study_labels.csv"
-PREDICTIONS="$ROOT/predictions"
-RESULTS="$ROOT/ensemble_results"
+MANIFEST=${CXR_TEST_MANIFEST:-"$ROOT/data/cxr_test_512_t4/test_manifest.csv"}
+IMAGE_ROOT=${CXR_TEST_IMAGE_ROOT:-"$ROOT/data/cxr_test_512_t4"}
+LABELS=${CXR_TEST_LABELS:-"$ROOT/data/cxr_label_mapping_20261127/test_study_labels.csv"}
+PREDICTIONS=${CXR_TEST_PREDICTIONS:-"$ROOT/predictions"}
+RESULTS=${CXR_TEST_RESULTS:-"$ROOT/ensemble_results"}
 
 mkdir -p "$PREDICTIONS" "$RESULTS" "$ROOT/logs"
 
