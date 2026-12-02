@@ -1,1 +1,2 @@
 solution,config,git_commit,best_epoch,official_primary,macro_auc_9,macro_ap_9,status,notes
+01_convnext_baseline,base_448_rrc4,3addae9,4,0.5946259781,0.7988204588,0.3904314974,completed,"validation only; 448 RRC; max_images=4; DB loss"
