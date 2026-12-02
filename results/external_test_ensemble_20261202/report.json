@@ -1,0 +1,105 @@
+{
+  "models": 33,
+  "studies": 1414,
+  "objective": "official_primary",
+  "best_single": {
+    "model": "legacy_02_cxr_7781_ort_trtep_nocache_20261113_submission_ort_nocache_t4.csv",
+    "macro_auc_10": 0.7735471640084286,
+    "macro_auc_9": 0.7705267167422477,
+    "macro_ap_9": 0.40949070670840737,
+    "official_primary": 0.5900087117253275
+  },
+  "best_pair": {
+    "model_1": "01_convnext_baseline__base_448_rrc4__base_448_rrc4",
+    "model_2": "legacy_13_cxr_focal29_cswin28_pvt43_cost_20261112_submission.csv",
+    "weight_1": 0.62,
+    "weight_2": 0.38,
+    "macro_auc_10": 0.7777792274654765,
+    "macro_auc_9": 0.7756102750200341,
+    "macro_ap_9": 0.4184204043302831,
+    "official_primary": 0.5970153396751586
+  },
+  "best_triple": {
+    "model_1": "01_convnext_baseline__base_448_rrc4__base_448_rrc4",
+    "weight_1": 0.49,
+    "model_2": "11_regnet__regnety_8gf__regnety_8gf",
+    "weight_2": 0.20999999999999994,
+    "model_3": "legacy_01_cxr_7770_verify_20261112_submission.csv",
+    "weight_3": 0.30000000000000004,
+    "macro_auc_10": 0.7811974048134999,
+    "macro_auc_9": 0.7789306830169841,
+    "macro_ap_9": 0.4202817958125778,
+    "official_primary": 0.599606239414781
+  },
+  "best_quad": {
+    "model_1": "01_convnext_baseline__base_448_rrc4__base_448_rrc4",
+    "weight_1": 0.392,
+    "model_2": "11_regnet__regnety_8gf__regnety_8gf",
+    "weight_2": 0.16799999999999995,
+    "model_3": "legacy_01_cxr_7770_verify_20261112_submission.csv",
+    "weight_3": 0.24000000000000005,
+    "model_4": "legacy_13_cxr_focal29_cswin28_pvt43_cost_20261112_submission.csv",
+    "weight_4": 0.2,
+    "macro_auc_10": 0.7820214000210768,
+    "macro_auc_9": 0.7796409364142303,
+    "macro_ap_9": 0.42205905570252444,
+    "official_primary": 0.6008499960583773
+  },
+  "combination_search": {
+    "pairs": "all model pairs, 0.02 weight grid",
+    "triples_and_quads": "beam expansion across all remaining models",
+    "beam_width": 60,
+    "blend_steps": 10
+  },
+  "full_test_greedy": {
+    "search_score": 0.601194849033746,
+    "metrics": {
+      "macro_auc_10": 0.7823283716107431,
+      "macro_auc_9": 0.7798699562795213,
+      "macro_ap_9": 0.4225197417879707,
+      "official_primary": 0.601194849033746
+    },
+    "weights": {
+      "01_convnext_baseline__base_448_rrc4__base_448_rrc4": 0.375,
+      "01_convnext_baseline__base__base": 0.041666666666666664,
+      "09_maxvit__tiny_384__tiny_384": 0.08333333333333333,
+      "11_regnet__regnety_8gf__regnety_8gf": 0.125,
+      "12_nfnet__nfnet_f0__nfnet_f0": 0.041666666666666664,
+      "legacy_01_cxr_7770_verify_20261112_submission.csv": 0.125,
+      "legacy_02_cxr_7781_ort_trtep_nocache_20261113_submission_ort_nocache_t4.csv": 0.041666666666666664,
+      "legacy_09_cxr_7781_current_docker_20261113_submission.csv": 0.041666666666666664,
+      "legacy_13_cxr_focal29_cswin28_pvt43_cost_20261112_submission.csv": 0.125
+    }
+  },
+  "cv_stable_ensemble": {
+    "metrics_on_full_test": {
+      "macro_auc_10": 0.782419191835308,
+      "macro_auc_9": 0.7799918788299206,
+      "macro_ap_9": 0.42226286505850885,
+      "official_primary": 0.6011273719442147
+    },
+    "mean_valid_macro_auc_10": 0.781602021087143,
+    "std_valid_macro_auc_10": 0.010005641427950985,
+    "weights": {
+      "01_convnext_baseline__base_448_rrc4__base_448_rrc4": 0.3811358712297949,
+      "01_convnext_baseline__base__base": 0.037586206896551726,
+      "01_convnext_baseline__tiny__tiny": 0.003448275862068966,
+      "06_efficientnet__b0__b0": 0.004347826086956523,
+      "06_efficientnet__b3__b3": 0.003448275862068966,
+      "06_efficientnet__b4__b4": 0.003448275862068966,
+      "09_maxvit__tiny_384__tiny_384": 0.06564947290055326,
+      "11_regnet__regnety_8gf__regnety_8gf": 0.11858247723800243,
+      "12_nfnet__nfnet_f0__nfnet_f0": 0.03897941552099767,
+      "legacy_01_cxr_7770_verify_20261112_submission.csv": 0.1353216403361919,
+      "legacy_02_cxr_7781_ort_trtep_nocache_20261113_submission_ort_nocache_t4.csv": 0.023140929535232387,
+      "legacy_03_cxr_final_7781_20261113_submission.csv": 0.014330628803245439,
+      "legacy_05_cxr-subgroup-kd-20261111_d3_epoch4_submission_submission_four_plus_distill_classwise.csv": 0.013933588761174969,
+      "legacy_06_cxr-subgroup-kd-20261111_replace_nf_with_d3_four_20261112_submission.csv": 0.003703703703703704,
+      "legacy_08_cxr_7777_final_contract_20261112_submission.csv": 0.003448275862068966,
+      "legacy_09_cxr_7781_current_docker_20261113_submission.csv": 0.020575006614339888,
+      "legacy_10_cxr_7781_direct_trt_docker_20261113_submission.csv": 0.020241327300150835,
+      "legacy_13_cxr_focal29_cswin28_pvt43_cost_20261112_submission.csv": 0.10867880162482862
+    }
+  },
+  "rejected": []
+}
