@@ -1,0 +1,30 @@
+{
+  "weight_selection": "validation only",
+  "models": [
+    "pad_cross_joint",
+    "convnextv2"
+  ],
+  "weights": [
+    0.58,
+    0.42
+  ],
+  "studies": 1414,
+  "metrics": {
+    "score": 0.6006857307561823,
+    "macro_auc": 0.7769039499821315,
+    "macro_pr_auc": 0.424467511530233,
+    "weighted_f1": 0.45398673123230415,
+    "gate": 0.5,
+    "scored_classes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  }
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "name": "17_convnext_preprocess__00_pad448_cross_view",
+    "checkpoint": "/home/hzq/resource/outputs/cxr-preprocess-20261203/train/17_convnext_preprocess/00_pad448_cross_view/00_pad448_cross_view/best.pt",
+    "solution": "/home/hzq/resource/code/Competition/official/cls/cxr/solutions/17_convnext_preprocess",
+    "score": 0.6118826253687973,
+    "epoch": 5,
+    "prediction": "/home/hzq/resource/outputs/cxr-val-pairs-20261203/predictions/17_convnext_preprocess__00_pad448_cross_view.npz"
+  },
+  {
+    "name": "16_convnext_methods__01_pad_full",
+    "checkpoint": "/home/hzq/resource/outputs/cxr-methods-20261203/train/16_convnext_methods/01_pad_full/01_pad_full/best.pt",
+    "solution": "/home/hzq/resource/code/Competition/official/cls/cxr/solutions/16_convnext_methods",
+    "score": 0.6093491243231549,
+    "epoch": 4,
+    "prediction": "/home/hzq/resource/outputs/cxr-val-pairs-20261203/predictions/16_convnext_methods__01_pad_full.npz"
+  },
+  {
+    "name": "16_convnext_methods__13_cross_view",
+    "checkpoint": "/home/hzq/resource/outputs/cxr-methods-20261203/train/16_convnext_methods/13_cross_view/13_cross_view/best.pt",
+    "solution": "/home/hzq/resource/code/Competition/official/cls/cxr/solutions/16_convnext_methods",
+    "score": 0.607550324280203,
+    "epoch": 5,
+    "prediction": "/home/hzq/resource/outputs/cxr-val-pairs-20261203/predictions/16_convnext_methods__13_cross_view.npz"
+  },
+  {
+    "name": "16_convnext_methods__02_pad_mild",
+    "checkpoint": "/home/hzq/resource/outputs/cxr-methods-20261203/train/16_convnext_methods/02_pad_mild/02_pad_mild/best.pt",
+    "solution": "/home/hzq/resource/code/Competition/official/cls/cxr/solutions/16_convnext_methods",
+    "score": 0.6062574091790849,
+    "epoch": 4,
+    "prediction": "/home/hzq/resource/outputs/cxr-val-pairs-20261203/predictions/16_convnext_methods__02_pad_mild.npz"
+  },
+  {
+    "name": "16_convnext_methods__19_convnextv2",
+    "checkpoint": "/home/hzq/resource/outputs/cxr-methods-20261203/train/16_convnext_methods/19_convnextv2/19_convnextv2/best.pt",
+    "solution": "/home/hzq/resource/code/Competition/official/cls/cxr/solutions/16_convnext_methods",
+    "score": 0.6060214626636762,
+    "epoch": 5,
+    "prediction": "/home/hzq/resource/outputs/cxr-val-pairs-20261203/predictions/16_convnext_methods__19_convnextv2.npz"
+  },
+  {
+    "name": "16_convnext_methods__17_head_rebalance",
+    "checkpoint": "/home/hzq/resource/outputs/cxr-methods-20261203/train/16_convnext_methods/17_head_rebalance/17_head_rebalance/best.pt",
+    "solution": "/home/hzq/resource/code/Competition/official/cls/cxr/solutions/16_convnext_methods",
+    "score": 0.6056614551347522,
+    "epoch": 1,
+    "prediction": "/home/hzq/resource/outputs/cxr-val-pairs-20261203/predictions/16_convnext_methods__17_head_rebalance.npz"
+  },
+  {
+    "name": "16_convnext_methods__00_control",
+    "checkpoint": "/home/hzq/resource/outputs/cxr-methods-20261203/train/16_convnext_methods/00_control/00_control/best.pt",
+    "solution": "/home/hzq/resource/code/Competition/official/cls/cxr/solutions/16_convnext_methods",
+    "score": 0.6054070632969047,
+    "epoch": 4,
+    "prediction": "/home/hzq/resource/outputs/cxr-val-pairs-20261203/predictions/16_convnext_methods__00_control.npz"
+  }
+]
