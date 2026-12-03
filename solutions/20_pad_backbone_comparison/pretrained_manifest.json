@@ -1,0 +1,20 @@
+[
+  {
+    "model": "caformer_s36.sail_in1k",
+    "file": "caformer_s36.safetensors",
+    "sha256": "e0b2f377b82b89ffc7e199baf8d753287c07009b5fb5827b567fc7787c5cc4f8",
+    "bytes": 157229656
+  },
+  {
+    "model": "maxvit_tiny_tf_384.in1k",
+    "file": "maxvit_tiny.safetensors",
+    "sha256": "04c283ba5cdd14e74685d939b745f53b07bda6e4a611d16bc327e6bde24764d6",
+    "bytes": 124159914
+  },
+  {
+    "model": "swin_small_patch4_window7_224.ms_in22k_ft_in1k",
+    "file": "swin_small.safetensors",
+    "sha256": "e17adf843764761f138cb8cab081d9a37824db4a948c0082c7af7f0092d19581",
+    "bytes": 200037522
+  }
+]
