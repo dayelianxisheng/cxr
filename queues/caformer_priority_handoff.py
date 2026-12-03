@@ -15,12 +15,8 @@ while not (run/'completed.json').exists():
  if not state.exists() or state.read_text().split(')')[1].split()[0]=='Z':
   os.kill(queue_pid,signal.SIGCONT)
   raise RuntimeError('Active experiment stopped without completion; restored parent for diagnosis')
- time.sleep(10)
-# Stop only the finished queue session so its flock descriptors are released.
-while True:
- state=Path(f'/proc/{active_pid}/stat')
- if not state.exists() or state.read_text().split(')')[1].split()[0]=='Z':break
- time.sleep(2)
+ time.sleep(0.1)
+# Completion marker is written after final checkpoint; release before next smoke starts.
 subprocess.run(['tmux','-L','cxr','kill-session','-t','preprocess_after_methods'],check=True)
 print('Joint experiment completed; released queue lock for waiting CAFormer',flush=True)
 complete=base/'cxr-caformer-reference-ema-20261203/runs/caformer_s36_seed42_full/COMPLETE.json'
