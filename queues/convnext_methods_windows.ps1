@@ -56,6 +56,15 @@ try {
         while (@(Get-CimInstance Win32_Process | Where-Object { $_.Name -match '^python' -and $_.CommandLine -match 'train.py|train_.*\.py' }).Count -gt 0) {
             Write-Log "WAIT another training process before $name"; Start-Sleep -Seconds 30
         }
+        if ((Test-Path $run) -and !(Test-Path "$run\last.pt")) {
+            $saved = @(Get-ChildItem $run -Filter '*.pt')
+            $metrics = Join-Path $run 'metrics.csv'
+            if ($saved.Count -gt 0 -or ((Test-Path $metrics) -and (Get-Item $metrics).Length -gt 0)) { throw "Missing last.pt with saved progress: $run; inspect before recovery" }
+            $archive = Join-Path $OutputRoot ('interrupted_before_checkpoint\' + $name + '_' + (Get-Date -Format 'yyyyMMdd_HHmmss'))
+            New-Item -ItemType Directory -Force -Path (Split-Path $archive) | Out-Null
+            Move-Item -LiteralPath $run -Destination $archive
+            Write-Log "PRESERVED interrupted initial run at $archive; restart epoch 1"
+        }
         $batch = 16; $accum = 1
         $common = @('--config', $config, '--train-csv', "$Data\train_manifest.csv", '--valid-csv', "$Data\valid_manifest.csv", '--image-root', $Data, '--workers', '4', '--gpu-memory-limit-gib', '13')
         while ($true) {
