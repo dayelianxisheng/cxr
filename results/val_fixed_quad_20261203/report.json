@@ -1,0 +1,42 @@
+{
+  "models": [
+    "16_convnext_methods__13_cross_view",
+    "16_convnext_methods__19_convnextv2",
+    "16_convnext_methods__17_head_rebalance",
+    "09_maxvit__tiny_384"
+  ],
+  "weights": [
+    0.29,
+    0.31,
+    0.24,
+    0.16
+  ],
+  "weight_origin": "mapped test search; unchanged for validation",
+  "split": "official validation",
+  "studies": 1559,
+  "tta": false,
+  "metrics": {
+    "score": 0.6143838395095866,
+    "macro_auc": 0.8121681178277975,
+    "macro_pr_auc": 0.41659956119137564,
+    "weighted_f1": 0.44999758773146675,
+    "gate": 0.5,
+    "scored_classes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "source_sha256": {
+    "16_convnext_methods__13_cross_view": "4cdbe0104724a5a88061ad60522795cc62cc2372c0a717322b38152b630d041d",
+    "16_convnext_methods__19_convnextv2": "75d1464efc2f80840aec33bc50a5368f803c6165a2dcccacd00be1181e0e926f",
+    "16_convnext_methods__17_head_rebalance": "3ba15f6b7ff31c6904087611a648421cfdf683d077b5102b5fc851703b9a062b",
+    "09_maxvit__tiny_384": "02d25d465796668c69de421cc8582dd21af0c83ee72304759d24007cf5c8ff59"
+  }
+}
