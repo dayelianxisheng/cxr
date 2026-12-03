@@ -1,0 +1,8 @@
+model,primary
+17_convnext_preprocess__00_pad448_cross_view,0.6118972955295904
+16_convnext_methods__01_pad_full,0.6095347002455063
+16_convnext_methods__13_cross_view,0.6076991646367857
+16_convnext_methods__02_pad_mild,0.606335930669986
+16_convnext_methods__19_convnextv2,0.6060629890862379
+16_convnext_methods__17_head_rebalance,0.6055453895210058
+16_convnext_methods__00_control,0.6052974894734325
