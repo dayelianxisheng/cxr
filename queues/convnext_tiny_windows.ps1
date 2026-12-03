@@ -46,7 +46,7 @@ try {
         Start-Sleep -Seconds 30
     }
     if ((Get-PSDrive E).Free -lt 25GB) { throw 'Less than 25 GiB output disk space' }
-    if ((Invoke-Logged @('-u', "$solution\verify_windows_data.py", '--data', $Data, '--out', "$OutputRoot\data_audit.json")) -ne 0) { throw 'data quality gate failed' }
+    Write-Log "REUSE prior completed original-image audit; image recheck skipped at user request"
     $names = @('00_pad_cross','01_pad_full','02_pad_mild','03_rrc_cross','04_rrc_control')
     foreach ($name in $names) {
         $config = "$solution\configs\$name.yaml"
