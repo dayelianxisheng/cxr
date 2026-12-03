@@ -1,0 +1,112 @@
+{
+  "studies": 1414,
+  "models": 21,
+  "metric_check": "sklearn agreement atol 1e-12 including ties",
+  "sources": [
+    {
+      "model": "17_convnext_preprocess__00_pad448_cross_view",
+      "path": "/root/autodl-tmp/cxr_joint_eval_20261203/result/predictions.npz",
+      "sha256": "365bb2abc2950b12246fc77bab3dcddd1d703639ddf6789754e4a516bb06c056"
+    },
+    {
+      "model": "16_convnext_methods__01_pad_full",
+      "path": "/root/autodl-tmp/cxr_test_above605_20261203/results/16_convnext_methods__01_pad_full/predictions.npz",
+      "sha256": "5dfabb1320ba65cc7a7a6fccf5839fe9d7b0b258102d46c20cef7f8c6d3c712a"
+    },
+    {
+      "model": "16_convnext_methods__13_cross_view",
+      "path": "/root/autodl-tmp/cxr_test_above605_20261203/results/16_convnext_methods__13_cross_view/predictions.npz",
+      "sha256": "13dce7bf9e071ebfb38d919dbf3dd4794c2981902d7421eeee1004bdb01f27ac"
+    },
+    {
+      "model": "16_convnext_methods__02_pad_mild",
+      "path": "/root/autodl-tmp/cxr_test_above605_20261203/results/16_convnext_methods__02_pad_mild/predictions.npz",
+      "sha256": "34e2576cf83ca27e7011d49a41515b466f9286bf97635a1e22ade28091815d24"
+    },
+    {
+      "model": "16_convnext_methods__19_convnextv2",
+      "path": "/root/autodl-tmp/cxr_test_above605_20261203/results/16_convnext_methods__19_convnextv2/predictions.npz",
+      "sha256": "6fa32b17bbe04b37cde3d2107d93b50516d1a009418853e5f9cdaea1496f37e3"
+    },
+    {
+      "model": "16_convnext_methods__17_head_rebalance",
+      "path": "/root/autodl-tmp/cxr_test_above605_20261203/results/16_convnext_methods__17_head_rebalance/predictions.npz",
+      "sha256": "ec68db77286b3d07cff14e99371d399b062cdc12a40b09fbe6f0f88aa4a3b4b0"
+    },
+    {
+      "model": "16_convnext_methods__00_control",
+      "path": "/root/autodl-tmp/cxr_test_above605_20261203/results/16_convnext_methods__00_control/predictions.npz",
+      "sha256": "0134c28bf36ffeb4573af246168154491a56ed91a67f266f61900113772c5986"
+    },
+    {
+      "model": "12_nfnet__nfnet_f0",
+      "path": "/root/autodl-tmp/cxr_triples_above60_20261203/cached/12_nfnet__nfnet_f0__nfnet_f0.npz",
+      "sha256": "134a670c77b36131dd340203c217c0238d5a2ab9c6f07160f321355a115e324e"
+    },
+    {
+      "model": "18_caformer_reference_ema",
+      "path": "/root/autodl-tmp/cxr_caformer_eval_20261203/result/predictions.npz",
+      "sha256": "7428afcf2b963a4cea9156b498b0270fdbe7305861cd2e76b5cbb9b51e4176bc"
+    },
+    {
+      "model": "01_convnext_baseline__base_448_rrc4_bce",
+      "path": "/root/autodl-tmp/cxr_triples_above60_20261203/cached/01_convnext_baseline__base_448_rrc4_bce__base_448_rrc4_bce.npz",
+      "sha256": "43327d2a93ee889236d74464433b63a0ff8e21f48e955d2e77ede7fb799ce25c"
+    },
+    {
+      "model": "16_convnext_methods__11_class_view",
+      "path": "/root/autodl-tmp/cxr_triples_above60_20261203/results/16_convnext_methods__11_class_view/predictions.npz",
+      "sha256": "48c696ee271e4fd8346810897efb17fd2a5ad51ea96572fc1f134a3c3d2280d5"
+    },
+    {
+      "model": "07_swin__swinv2_base",
+      "path": "/root/autodl-tmp/cxr_triples_above60_20261203/cached/07_swin__swinv2_base__swinv2_base.npz",
+      "sha256": "7e65a632b2f95b824fc6755f2b0e5edeac8a5813e47fbd6c9f2d5de98a775fb1"
+    },
+    {
+      "model": "09_maxvit__tiny_384",
+      "path": "/root/autodl-tmp/cxr_triples_above60_20261203/cached/09_maxvit__tiny_384__tiny_384.npz",
+      "sha256": "2d3ccf9f647d30988519ebcab4e4c121099a31b18e0335152d0d5abcd74c2680"
+    },
+    {
+      "model": "16_convnext_methods__03_strong_intensity",
+      "path": "/root/autodl-tmp/cxr_triples_above60_20261203/results/16_convnext_methods__03_strong_intensity/predictions.npz",
+      "sha256": "360d44f98d5e893c4c667af5290f1a28d25adfafb68d400fe54a1393ca376008"
+    },
+    {
+      "model": "16_convnext_methods__04_small_erasing",
+      "path": "/root/autodl-tmp/cxr_triples_above60_20261203/results/16_convnext_methods__04_small_erasing/predictions.npz",
+      "sha256": "d40fd566d42555ff08a048a23fb0d980d4ebda3325143ccb2553a0beaea13e6f"
+    },
+    {
+      "model": "16_convnext_methods__05_study_mixup",
+      "path": "/root/autodl-tmp/cxr_triples_above60_20261203/results/16_convnext_methods__05_study_mixup/predictions.npz",
+      "sha256": "f6e7b05a12e84ee9fbd623c60f604be027a414af6b964751468642ce79fefa2e"
+    },
+    {
+      "model": "16_convnext_methods__06_view_dropout",
+      "path": "/root/autodl-tmp/cxr_triples_above60_20261203/results/16_convnext_methods__06_view_dropout/predictions.npz",
+      "sha256": "1e2ff17427320bd9ddcfc4f1e9671086b33db59754966ba41ce9c4cabee66128"
+    },
+    {
+      "model": "16_convnext_methods__07_frontal_aux",
+      "path": "/root/autodl-tmp/cxr_triples_above60_20261203/results/16_convnext_methods__07_frontal_aux/predictions.npz",
+      "sha256": "f52f85ad459e824d0113ba08557afd3c7973fb10af1e0513f22de2901b3e2ece"
+    },
+    {
+      "model": "16_convnext_methods__08_frontal_aux_drop",
+      "path": "/root/autodl-tmp/cxr_triples_above60_20261203/results/16_convnext_methods__08_frontal_aux_drop/predictions.npz",
+      "sha256": "61ee2694410555cc90c26f9ee95613259c91c8c57857d015a51c3c2dac5203ac"
+    },
+    {
+      "model": "16_convnext_methods__09_single_dual",
+      "path": "/root/autodl-tmp/cxr_triples_above60_20261203/results/16_convnext_methods__09_single_dual/predictions.npz",
+      "sha256": "f424883a922897c05c763238523165b9aea60840676555991f270d7295a6a9b5"
+    },
+    {
+      "model": "16_convnext_methods__10_ap_intensity",
+      "path": "/root/autodl-tmp/cxr_triples_above60_20261203/results/16_convnext_methods__10_ap_intensity/predictions.npz",
+      "sha256": "2db76fa2027a6232ee85762eedd00ad02ef93357afe7fffba001ec7ec0521e04"
+    }
+  ]
+}
