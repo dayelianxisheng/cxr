@@ -12,7 +12,11 @@ def main():
         p.add_argument('--' + name, type=Path, required=True)
     p.add_argument('--threads', type=int, default=8)
     p.add_argument('--hflip-tta', action='store_true')
+    p.add_argument('--tta-level', type=int, choices=(1, 2, 3), default=None)
     a = p.parse_args()
+    level = a.tta_level if a.tta_level is not None else (2 if a.hflip_tta else 1)
+    if a.hflip_tta and level != 2:
+        p.error('--hflip-tta conflicts with --tta-level')
     torch.set_num_threads(a.threads)
     sys.path.insert(0, str(a.solution.resolve()))
     from lib.config import ModelConfig
@@ -20,6 +24,7 @@ def main():
     from lib.dataset import StudyDataset, collate_studies
     from lib.transforms import make_transforms
     from lib.metrics import multilabel_metrics
+    from lib.tta import apply_tta, TTA_LEVELS, tta_description
     a.output.mkdir(parents=True, exist_ok=False)
     rows = list(csv.DictReader(a.manifest.open()))
     for row in rows:
@@ -38,19 +43,18 @@ def main():
         num_classes=cfg.num_classes, max_images=cfg.max_images, train=False, labeled=False)
     loader = DataLoader(ds, batch_size=1, num_workers=2, collate_fn=collate_studies)
     print(json.dumps({'epoch':state['epoch'], 'validation_primary':state['official_primary'],
-        'images':len(rows), 'studies':len(ds), 'device':'cpu', 'precision':'bfloat16', 'tta':a.hflip_tta}), flush=True)
+        'images':len(rows), 'studies':len(ds), 'device':'cpu', 'precision':'bfloat16', 'tta_level':level}), flush=True)
     ids, predictions = [], []
     start = time.monotonic()
     with torch.inference_mode(), torch.autocast('cpu', dtype=torch.bfloat16):
         for step,b in enumerate(loader,1):
-            out = model(b['images'], b['view_ids'], b['view_mask'])
-            logits = out['logits'] if isinstance(out,dict) else out
-            prob = logits.float().sigmoid()
-            if a.hflip_tta:
-                flipped = model(torch.flip(b['images'], dims=(-1,)), b['view_ids'], b['view_mask'])
-                flipped_logits = flipped['logits'] if isinstance(flipped, dict) else flipped
-                prob = 0.5 * (prob + flipped_logits.float().sigmoid())
-            predictions.append(prob.numpy())
+            parts = []
+            for variant in TTA_LEVELS[level]:
+                images = apply_tta(b['images'], variant, cfg.normalization)
+                out = model(images, b['view_ids'], b['view_mask'])
+                logits = out['logits'] if isinstance(out, dict) else out
+                parts.append(logits.float().sigmoid())
+            predictions.append(torch.stack(parts).mean(0).numpy())
             ids.extend(b['study_ids'])
             if step == 1 or step % 100 == 0 or step == len(loader):
                 print(f'step={step}/{len(loader)} elapsed={time.monotonic()-start:.1f}s', flush=True)
@@ -63,7 +67,7 @@ def main():
         manifest_sha256=hashlib.sha256(a.manifest.read_bytes()).hexdigest(),
         labels_sha256=hashlib.sha256(a.labels.read_bytes()).hexdigest(),
         label_policy='manual preferred, otherwise existing mapped labels',precision='cpu_bfloat16',
-        hflip_tta=a.hflip_tta,
+        hflip_tta=(level == 2),tta_level=level,tta_description=tta_description(level),
         elapsed_seconds=time.monotonic()-start)
     np.savez_compressed(a.output/'predictions.npz',study_ids=ids,probabilities=pred,labels=truth)
     (a.output/'metrics.json').write_text(json.dumps(result,indent=2)+'\n')
