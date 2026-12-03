@@ -1,0 +1,30 @@
+{
+  "score": 0.5893022494472584,
+  "macro_auc": 0.7673669727597099,
+  "macro_pr_auc": 0.41123752613480696,
+  "weighted_f1": 0.5292565628348538,
+  "gate": 0.5,
+  "scored_classes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "epoch": 5,
+  "weights_source": "ema",
+  "studies": 1414,
+  "images": 2218,
+  "size": 384,
+  "tta": false,
+  "precision": "cuda_fp16",
+  "checkpoint_sha256": "d6ae18edba1d45b622bbecb6bd7caa8b423f54427aba82e1ed09cd0fdc6ab46c",
+  "labels_sha256": "ca110f0e77f7dddda80f898e3fc52a9a268998b46c9b137b71e3b77a785c1ef6",
+  "manifest_sha256": "2a01bf5485da55d573a701dd86561f59f0dd6b432650fdbbdd5db12fc1a3b5e3",
+  "label_policy": "manual preferred, otherwise existing mapped labels",
+  "elapsed_seconds": 49.815730929374695
+}
