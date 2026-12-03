@@ -11,6 +11,7 @@ def main():
     for name in ('solution', 'checkpoint', 'manifest', 'image-root', 'labels', 'output'):
         p.add_argument('--' + name, type=Path, required=True)
     p.add_argument('--threads', type=int, default=8)
+    p.add_argument('--hflip-tta', action='store_true')
     a = p.parse_args()
     torch.set_num_threads(a.threads)
     sys.path.insert(0, str(a.solution.resolve()))
@@ -37,14 +38,19 @@ def main():
         num_classes=cfg.num_classes, max_images=cfg.max_images, train=False, labeled=False)
     loader = DataLoader(ds, batch_size=1, num_workers=2, collate_fn=collate_studies)
     print(json.dumps({'epoch':state['epoch'], 'validation_primary':state['official_primary'],
-        'images':len(rows), 'studies':len(ds), 'device':'cpu', 'precision':'bfloat16', 'tta':False}), flush=True)
+        'images':len(rows), 'studies':len(ds), 'device':'cpu', 'precision':'bfloat16', 'tta':a.hflip_tta}), flush=True)
     ids, predictions = [], []
     start = time.monotonic()
     with torch.inference_mode(), torch.autocast('cpu', dtype=torch.bfloat16):
         for step,b in enumerate(loader,1):
             out = model(b['images'], b['view_ids'], b['view_mask'])
             logits = out['logits'] if isinstance(out,dict) else out
-            predictions.append(logits.float().sigmoid().numpy())
+            prob = logits.float().sigmoid()
+            if a.hflip_tta:
+                flipped = model(torch.flip(b['images'], dims=(-1,)), b['view_ids'], b['view_mask'])
+                flipped_logits = flipped['logits'] if isinstance(flipped, dict) else flipped
+                prob = 0.5 * (prob + flipped_logits.float().sigmoid())
+            predictions.append(prob.numpy())
             ids.extend(b['study_ids'])
             if step == 1 or step % 100 == 0 or step == len(loader):
                 print(f'step={step}/{len(loader)} elapsed={time.monotonic()-start:.1f}s', flush=True)
@@ -57,6 +63,7 @@ def main():
         manifest_sha256=hashlib.sha256(a.manifest.read_bytes()).hexdigest(),
         labels_sha256=hashlib.sha256(a.labels.read_bytes()).hexdigest(),
         label_policy='manual preferred, otherwise existing mapped labels',precision='cpu_bfloat16',
+        hflip_tta=a.hflip_tta,
         elapsed_seconds=time.monotonic()-start)
     np.savez_compressed(a.output/'predictions.npz',study_ids=ids,probabilities=pred,labels=truth)
     (a.output/'metrics.json').write_text(json.dumps(result,indent=2)+'\n')
