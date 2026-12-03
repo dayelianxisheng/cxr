@@ -1,0 +1,99 @@
+{
+  "studies": 1414,
+  "precision": "T4 CUDA FP16 autocast; FP32 sigmoid/fusion; actual submitted CUDA Graph replay",
+  "size": 352,
+  "max_images": 3,
+  "weights": [
+    0.25,
+    0.75
+  ],
+  "focalnet": {
+    "score": 0.5813064209984975,
+    "macro_auc": 0.7623185954785517,
+    "macro_pr_auc": 0.4002942465184433,
+    "weighted_f1": 0.4493637141707094,
+    "gate": 0.5,
+    "scored_classes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "caformer_s36": {
+    "score": 0.5775015684905769,
+    "macro_auc": 0.7620195891503921,
+    "macro_pr_auc": 0.3929835478307615,
+    "weighted_f1": 0.50778468098631,
+    "gate": 0.5,
+    "scored_classes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "fusion": {
+    "score": 0.5919509817537352,
+    "macro_auc": 0.7713051493524196,
+    "macro_pr_auc": 0.4125968141550508,
+    "weighted_f1": 0.5337415224441201,
+    "gate": 0.5,
+    "scored_classes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "direct_vs_graph_max_abs_difference": 0.0,
+  "config": {
+    "format_version": 3,
+    "backend": "pytorch_cuda_graphs",
+    "gate": 0.5,
+    "max_images": 3,
+    "branches": [
+      {
+        "name": "focalnet",
+        "file": "focalnet_fp32.pt",
+        "weight": 0.25,
+        "sha256": "25b232e155a9b799c607b4ce1f75efed1843b2cd84a09ef9739ba5fbb38639f7",
+        "preprocessing": "jpeg_draft_l352_bicubic_letterbox352"
+      },
+      {
+        "name": "caformer_s36",
+        "file": "caformer_s36_fp32.pt",
+        "weight": 0.75,
+        "sha256": "d64ac0f81780f86ba731fcbb06bd9725f52c902ca8f81bc3c82b51fc04d94b59",
+        "preprocessing": "jpeg_draft_l352_bicubic_letterbox352"
+      }
+    ],
+    "precision": "Original FP32 state_dict storage; CUDA FP16 autocast forward; FP32 sigmoid/fusion",
+    "input_size": 352,
+    "jpeg_decode": "PIL draft L target352; bicubic letterbox352; fixed ImageNet normalization"
+  },
+  "cache_metadata": {
+    "studies": 1414,
+    "original_images": 2218,
+    "selected_images": 2196,
+    "preprocessing": "PIL draft L target352; bicubic letterbox352; uint8 cache before exact FP32 ImageNet normalization",
+    "manifest_sha256": "2a01bf5485da55d573a701dd86561f59f0dd6b432650fdbbdd5db12fc1a3b5e3",
+    "labels_sha256": "ca110f0e77f7dddda80f898e3fc52a9a268998b46c9b137b71e3b77a785c1ef6",
+    "cache_sha256": "2725d946fa03cdbb90413055fd1bf987411c119e3b263de0471643a9c1925934"
+  }
+}
