@@ -1,0 +1,42 @@
+metrics_file	ranking_metric	epoch	metric_0_to_1	completed_marker	best_pt_present
+E:\data\outputs\cxr_backbone_screen_20261023\caformer_s36\caformer_s36\metrics.csv	macro_auc	5	0.7638681103552756	True	True
+E:\data\outputs\cxr_backbone_screen_20261023\convnextv2_base\convnextv2_base\metrics.csv	macro_auc	11	0.6427999853523856	True	True
+E:\data\outputs\cxr_backbone_screen_20261023\maxvit_tiny\maxvit_tiny_tf_224\metrics.csv	macro_auc	5	0.7614741053277779	True	True
+E:\data\outputs\cxr_backbone_screen_20261023\swinv2_small_256\swinv2_small_window8_256\metrics.csv	macro_auc	7	0.7718089909571675	True	True
+E:\data\outputs\cxr_distill_phase1_20261112\B1_swt_self_context_tta3_l15\post_eval_tta12\metrics.csv				False	False
+E:\data\outputs\cxr_distill_phase1_20261112\B2_swt_self_context_tta3_l25\post_eval_tta12\metrics.csv				False	False
+E:\data\outputs\cxr_distill_phase1_20261112\smoke_preflight_0149\teacher\metrics.csv				False	False
+E:\data\outputs\cxr_distill_phase1_20261112\teacher_targets\member_swin320_tta3_train\metrics.csv				False	False
+E:\data\outputs\cxr_effnet_b4_b7_512_full_20261025\b4\efficientnet_b4\metrics.csv	macro_auc	4	0.7854059750922026	True	True
+E:\data\outputs\cxr_effnet_b4_b7_512_full_20261025\b5\efficientnet_b5\metrics.csv	macro_auc	5	0.7932462341055465	True	True
+E:\data\outputs\cxr_effnet_b4_b7_512_full_20261025\b6\efficientnet_b6\metrics.csv	macro_auc	5	0.7968498551825771	True	True
+E:\data\outputs\cxr_effnet_b4_b7_512_full_20261025\b7\efficientnet_b7\metrics.csv	macro_auc	5	0.7823723671053798	True	True
+E:\data\outputs\cxr_multiview_distill_s42_20261111\d0_supervised_control\convnext_v1_small\metrics.csv	macro_auc	4	0.8086270224421949	True	True
+E:\data\outputs\cxr_multiview_distill_s42_20261111\d0_supervised_control_micro2_archive_20261111_193155\convnext_v1_small\metrics.csv	macro_auc	1	0.672986933826548	False	True
+E:\data\outputs\cxr_multiview_distill_s42_20261111\d1_self_db_tta4\convnext_v1_small\metrics.csv	macro_auc	5	0.8097375491030169	True	True
+E:\data\outputs\cxr_novel_cnn_bestrecipe_s42_20261109\hgnetv2_b5\hgnetv2_b5\metrics.csv	macro_auc	6	0.8026589279798753	True	True
+E:\data\outputs\cxr_novel_cnn_bestrecipe_s42_20261109\inception_next_small\inception_next_small\metrics.csv	macro_auc	5	0.7787338313919381	True	True
+E:\data\outputs\cxr_novel_cnn_bestrecipe_s42_20261109\inception_next_small\inception_next_small.stale_20261109_123213\metrics.csv				False	False
+E:\data\outputs\cxr_novel_cnn_bestrecipe_s42_20261109\rdnet_small\rdnet_small\metrics.csv	macro_auc	5	0.8017755994912715	True	True
+E:\data\outputs\cxr_preprocess_aug_followup_20261109\04_photometric_fixed\convnext_v1_small\metrics.csv	macro_auc	7	0.7684091991333072	True	True
+E:\data\outputs\cxr_preprocess_aug_followup_20261109\05_aux_view_dropout\convnext_v1_small\metrics.csv	macro_auc	7	0.7736048294068556	True	True
+E:\data\outputs\cxr_preprocess_aug_followup_20261109\06_shuffle_views\convnext_v1_small\metrics.csv	macro_auc	7	0.7628983240801964	True	True
+E:\data\outputs\cxr_preprocess_aug_followup_20261109\07_lanczos_mild\convnext_v1_small\metrics.csv	macro_auc	8	0.7692338039435744	True	True
+E:\data\outputs\cxr_preprocess_aug_followup_20261109\08_lanczos_aux_dropout\convnext_v1_small\metrics.csv	macro_auc	7	0.770620314011682	True	True
+E:\data\outputs\cxr_preprocess_aug_followup_20261109\09_lanczos_photometric\convnext_v1_small\metrics.csv	macro_auc	6	0.7657829955585883	True	True
+E:\data\outputs\cxr_preprocess_aug_screen_20261108\00_legacy_bilinear\convnext_v1_small\metrics.csv	macro_auc	7	0.7655588416005571	True	True
+E:\data\outputs\cxr_preprocess_aug_screen_20261108\01_lanczos\convnext_v1_small\metrics.csv	macro_auc	7	0.7678833679376926	True	True
+E:\data\outputs\cxr_preprocess_aug_screen_20261108\02_percentile\convnext_v1_small\metrics.csv	macro_auc	7	0.7664028086693959	True	True
+E:\data\outputs\cxr_preprocess_aug_screen_20261108\03_mild_geometry\convnext_v1_small\metrics.csv	macro_auc	7	0.7667300013234406	True	True
+E:\data\outputs\cxr_preprocess_aug_screen_20261108\04_photometric\convnext_v1_small\metrics.csv				False	False
+E:\data\outputs\cxr_subgroup_diagnostics\e2_validbs2_fullvalid_20261110_1602\swinv2_base_384\metrics.csv				False	False
+E:\data\outputs\cxr_subgroup_migrated_s42_20261110\e0_baseline\swinv2_base_384\metrics.csv	macro_auc	8	0.778211367138477	False	True
+E:\data\outputs\cxr_subgroup_screen_s42_20261110\e2_ap_single_expert\swinv2_base_384\metrics.csv				False	False
+E:\data\outputs\cxr_swinv2base384_sslft_s42_20261113\swinv2_base_384\metrics.csv	macro_auc	6	0.8017698245000622	False	True
+E:\data\outputs\cxr_swinv2_256_full_ema0999_e1\swinv2_small_window8_256\metrics.csv	macro_auc	6	0.8008795545854502	True	True
+E:\data\outputs\cxr_swinv2_384_stretch_screen_20261023\swinv2_small_window8_256\metrics.csv				False	False
+E:\data\outputs\cxr_swinv2_384_stretch_screen_bf16_20261023\swinv2_small_window8_256\metrics.csv	macro_auc	7	0.766683884373624	True	True
+E:\data\outputs\cxr_swinv2_small_256_full_20261023\swinv2_small_window8_256\metrics.csv	macro_auc	8	0.7942673607225224	True	True
+E:\data\outputs\cxr_targeted_aug_20261111\single_dual_consistency05\failed_attempt1_20261111_152107\metrics.csv				False	False
+E:\data\outputs\cxr_targeted_aug_20261111\single_dual_consistency05\swinv2_small_window8_256\metrics.csv	macro_auc	6	0.799774550025971	True	True
+E:\data\outputs\cxr_targeted_aug_20261111\smoke_single_dual_r1\swinv2_small_window8_256\metrics.csv				False	False

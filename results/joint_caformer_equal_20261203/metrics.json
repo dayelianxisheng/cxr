@@ -1,0 +1,73 @@
+{
+  "weights": [
+    0.5,
+    0.5
+  ],
+  "studies": 1414,
+  "metrics": {
+    "score": 0.5981490073201301,
+    "macro_auc": 0.7741766269785366,
+    "macro_pr_auc": 0.42212138766172347,
+    "weighted_f1": 0.512607706702554,
+    "gate": 0.5,
+    "scored_classes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "individual_metrics": [
+    {
+      "score": 0.5928635154147167,
+      "macro_auc": 0.7694117120349496,
+      "macro_pr_auc": 0.4163153187944838,
+      "weighted_f1": 0.4585174205768357,
+      "gate": 0.5,
+      "scored_classes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "score": 0.5893022494472584,
+      "macro_auc": 0.7673669727597099,
+      "macro_pr_auc": 0.41123752613480696,
+      "weighted_f1": 0.5292565628348538,
+      "gate": 0.5,
+      "scored_classes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "path": "/root/autodl-tmp/cxr_joint_eval_20261203/result/predictions.npz",
+      "sha256": "365bb2abc2950b12246fc77bab3dcddd1d703639ddf6789754e4a516bb06c056"
+    },
+    {
+      "path": "/root/autodl-tmp/cxr_caformer_eval_20261203/result/predictions.npz",
+      "sha256": "7428afcf2b963a4cea9156b498b0270fdbe7305861cd2e76b5cbb9b51e4176bc"
+    }
+  ]
+}

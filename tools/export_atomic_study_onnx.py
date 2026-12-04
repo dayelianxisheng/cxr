@@ -38,17 +38,36 @@ class ExportWrapper(nn.Module):
 
     def __init__(self, model: nn.Module) -> None:
         super().__init__()
-        if model.config.pooling != "attention" or model.config.head_type != "linear":
+        if model.config.pooling != "attention" or model.config.head_type not in {"linear", "cross_view"}:
             raise ValueError("deployment requires attention pooling and a linear head")
         self.features = SingleViewFeatures(model).half()
         self.pool = copy.deepcopy(model.pool).float()
         self.head = copy.deepcopy(model.head).float()
+        self.mixer = copy.deepcopy(getattr(model, "view_mixer", None))
+        self.mixer_scale = copy.deepcopy(getattr(model, "view_mixer_scale", None))
+        if self.mixer is not None:
+            self.mixer.float()
 
     def forward(self, images: torch.Tensor, view_ids: torch.Tensor) -> torch.Tensor:
         features = self.features(images, view_ids).float().unsqueeze(0)
         view_mask = torch.ones(
             (1, features.shape[1]), dtype=torch.bool, device=features.device,
         )
+        if self.mixer is not None:
+            # Explicit dynamic-view attention avoids a traced fixed sequence length.
+            m = self.mixer
+            z = m.norm1(features)
+            q, k, v = F.linear(z, m.self_attn.in_proj_weight, m.self_attn.in_proj_bias).chunk(3, -1)
+            heads = m.self_attn.num_heads
+            dim = m.self_attn.embed_dim // heads
+            def split(t):
+                return t.reshape(1, -1, heads, dim).transpose(1, 2)
+            q, k, v = split(q), split(k), split(v)
+            attn = torch.softmax((q @ k.transpose(-1, -2)) * (dim ** -0.5), -1)
+            attended = (attn @ v).transpose(1, 2).reshape(1, -1, heads * dim)
+            mixed = features + m.self_attn.out_proj(attended)
+            mixed = mixed + m.linear2(m.activation(m.linear1(m.norm2(mixed))))
+            features = features + torch.tanh(self.mixer_scale) * (mixed - features)
         return self.head(self.pool(features, view_mask))
 
 
@@ -117,6 +136,19 @@ def main() -> None:
                 f"expected 57 folded NFNet convolutions, got {folded_nfnet_convs}"
             )
     wrapper = ExportWrapper(model).cuda().eval()
+    torch.backends.mha.set_fastpath_enabled(False)
+    # Compare the export path with the full trained study model for every view count.
+    for count in range(1, config.max_images + 1):
+        x = torch.randn(count, 3, config.image_size, config.image_size, device="cuda", dtype=torch.float16)
+        v = torch.ones(count, device="cuda", dtype=torch.int64)
+        with torch.inference_mode(), torch.autocast("cuda", dtype=torch.float16):
+            expected = model(x.unsqueeze(0), v.unsqueeze(0), torch.ones(1, count, device="cuda", dtype=torch.bool)).float().sigmoid()
+        with torch.inference_mode():
+            actual = wrapper(x, v).float().sigmoid()
+        delta = float((expected - actual).abs().max())
+        print("EXPORT_PARITY", count, delta, flush=True)
+        if delta > .005:
+            raise RuntimeError(f"export wrapper differs from checkpoint: {delta}")
     views = min(2, config.max_images)
     images = torch.zeros(
         views, 3, config.image_size, config.image_size,

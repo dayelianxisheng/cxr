@@ -1,0 +1,837 @@
+{
+  "studies": 1559,
+  "images": 2568,
+  "target_size": 448,
+  "manifest_sha256": "a1f5b95a4280d68a407831aef1cd8c9d1ab5049c47957f9876388f1a9a6fc98a",
+  "weights": {
+    "1": {
+      "joint": 1.0
+    },
+    "2": {
+      "joint": 0.46,
+      "pad": 0.54
+    },
+    "3": {
+      "cross": 0.4210526315789474,
+      "head": 0.3684210526315789,
+      "maxvit": 0.2105263157894737
+    },
+    "4": {
+      "cross": 0.4,
+      "head": 0.35,
+      "ca": 0.05,
+      "maxvit": 0.2
+    }
+  },
+  "reference_labels_checked": true,
+  "engines": {
+    "joint": {
+      "checkpoint": "/root/autodl-tmp/cxr_joint_eval_20261203/best.pt",
+      "sha256": "20db094d056f0f86ebde352e0fc6dd48d5eed700e8072b3682da508fc740d36e",
+      "image_size": 448,
+      "max_views": 4,
+      "preprocess": [
+        "pad-bicubic",
+        448,
+        "imagenet"
+      ],
+      "parameters": 96248460,
+      "engine": "/root/autodl-tmp/cxr_triple_caformer_export_20261203/joint_sm75_fp16.engine",
+      "engine_bytes": 197373756,
+      "engine_sha256": "65b735e494b5833cb28faa288b31fc582eded38510248aedcba048beae4c84c6",
+      "engine_precision": "FP16"
+    },
+    "pad": {
+      "checkpoint": "/root/autodl-tmp/cxr_test_above605_20261203/16_convnext_methods__01_pad_full.pt",
+      "sha256": "b382cb60b968cb06aabc464811561ffde66535d21f9f8829ba88f5123233446f",
+      "image_size": 448,
+      "max_views": 4,
+      "preprocess": [
+        "pad-bicubic",
+        448,
+        "imagenet"
+      ],
+      "parameters": 87848587,
+      "engine": "/root/autodl-tmp/cxr_triple_caformer_export_20261203/pad_full_sm75_fp16.engine",
+      "engine_bytes": 184950732,
+      "engine_sha256": "ebb9599960f72ee8178d0824160d74eb4cf9e6a3c550484aee9d2c9893d4d727",
+      "engine_precision": "FP16"
+    },
+    "cross": {
+      "checkpoint": "/root/autodl-tmp/cxr_test_above605_20261203/16_convnext_methods__13_cross_view.pt",
+      "sha256": "bae9adad788038f212ceeebdefc14558bd4e4f554b8b563b0f8d73a8b62ded46",
+      "image_size": 448,
+      "max_views": 4,
+      "preprocess": [
+        "rrc",
+        448,
+        "imagenet"
+      ],
+      "parameters": 96248460,
+      "engine": "/root/autodl-tmp/cxr_val_quad_submission_20261203/model/cross_view_sm75_fp16.engine",
+      "engine_bytes": 196930476,
+      "engine_sha256": "018ff3054cf556cb238c58e6a27d62c0d8f04df183b1155af40646a995d20978",
+      "engine_precision": "FP16"
+    },
+    "head": {
+      "checkpoint": "/root/autodl-tmp/cxr_test_above605_20261203/16_convnext_methods__17_head_rebalance.pt",
+      "sha256": "a60e81340b809ad379db3555fb97abae10f4bd3b23df4ccd59caf7b114ad200b",
+      "image_size": 448,
+      "max_views": 4,
+      "preprocess": [
+        "rrc",
+        448,
+        "imagenet"
+      ],
+      "parameters": 87848587,
+      "engine": "/root/autodl-tmp/cxr_val_quad_submission_20261203/model/head_rebalance_sm75_int8.engine",
+      "engine_bytes": 177763620,
+      "engine_sha256": "13da4d85d36b6eefc0dde5ec808fb2ec2b65fd0512beef1d7615d37adf89630b",
+      "engine_precision": "INT8"
+    },
+    "maxvit": {
+      "checkpoint": "/root/autodl-tmp/cxr_t4_work/models/09_maxvit/tiny_384/tiny_384/best.pt",
+      "sha256": "9ae2274df4cf2640c1e9cbc5e04e6e363bbd5dc096d347aeb33e5f749419f15c",
+      "image_size": 384,
+      "max_views": 3,
+      "preprocess": [
+        "crop-pad",
+        384,
+        "tf"
+      ],
+      "parameters": 30539539,
+      "engine": "/root/autodl-tmp/cxr_val_quad_submission_20261203/model/maxvit_sm75_fp16.engine",
+      "engine_bytes": 77580404,
+      "engine_sha256": "b85aae6a731596c09b37aa65adddb1359dc1168c38781a1cadacb42543455a3e",
+      "engine_precision": "FP16"
+    },
+    "ca": {
+      "checkpoint": "/root/autodl-tmp/cxr_caformer_eval_20261203/best.pt",
+      "sha256": "d6ae18edba1d45b622bbecb6bd7caa8b423f54427aba82e1ed09cd0fdc6ab46c",
+      "image_size": 384,
+      "max_views": 3,
+      "preprocess": [
+        "ca-letterbox",
+        384,
+        "imagenet"
+      ],
+      "parameters": 36267889,
+      "engine": "/root/autodl-tmp/cxr_triple_caformer_export_20261203/caformer_sm75_fp16.engine",
+      "engine_bytes": 79429108,
+      "engine_sha256": "a1454d33b402f5883fb7a11f8e0473de246c46ecc3eeafb9648f37b296a38ebb",
+      "engine_precision": "FP16"
+    }
+  },
+  "scores": {
+    "full": {
+      "1": {
+        "auroc": 0.8087872180568734,
+        "ap": 0.4151794528202169,
+        "primary": 0.6119833354385451,
+        "per_class": [
+          {
+            "label_index": 0,
+            "positives": 59,
+            "auroc": 0.7068474576271186,
+            "ap": 0.17450070262586054
+          },
+          {
+            "label_index": 1,
+            "positives": 72,
+            "auroc": 0.8251793319883434,
+            "ap": 0.3146559443500652
+          },
+          {
+            "label_index": 2,
+            "positives": 81,
+            "auroc": 0.8203904174810805,
+            "ap": 0.20709641907506376
+          },
+          {
+            "label_index": 3,
+            "positives": 121,
+            "auroc": 0.742356233979701,
+            "ap": 0.2198497365357568
+          },
+          {
+            "label_index": 4,
+            "positives": 215,
+            "auroc": 0.8871158637873754,
+            "ap": 0.551670755838681
+          },
+          {
+            "label_index": 5,
+            "positives": 350,
+            "auroc": 0.8046401985111662,
+            "ap": 0.4874557094561021
+          },
+          {
+            "label_index": 6,
+            "positives": 343,
+            "auroc": 0.8293441671781494,
+            "ap": 0.561485302412537
+          },
+          {
+            "label_index": 7,
+            "positives": 372,
+            "auroc": 0.7531173284053954,
+            "ap": 0.4669465281819034
+          },
+          {
+            "label_index": 8,
+            "positives": 439,
+            "auroc": 0.9100939635535308,
+            "ap": 0.7529539769059825
+          }
+        ]
+      },
+      "2": {
+        "auroc": 0.8114553803971426,
+        "ap": 0.4195966777486826,
+        "primary": 0.6155260290729125,
+        "per_class": [
+          {
+            "label_index": 0,
+            "positives": 59,
+            "auroc": 0.7125988700564971,
+            "ap": 0.16855929740123995
+          },
+          {
+            "label_index": 1,
+            "positives": 72,
+            "auroc": 0.8218542180378091,
+            "ap": 0.31571574808292163
+          },
+          {
+            "label_index": 2,
+            "positives": 81,
+            "auroc": 0.8184525301124309,
+            "ap": 0.2073946718263329
+          },
+          {
+            "label_index": 3,
+            "positives": 121,
+            "auroc": 0.7549655743169461,
+            "ap": 0.23512353531494495
+          },
+          {
+            "label_index": 4,
+            "positives": 215,
+            "auroc": 0.8885278239202657,
+            "ap": 0.5613214007324598
+          },
+          {
+            "label_index": 5,
+            "positives": 350,
+            "auroc": 0.8067942809878295,
+            "ap": 0.49706903942003045
+          },
+          {
+            "label_index": 6,
+            "positives": 343,
+            "auroc": 0.8294940156513735,
+            "ap": 0.557445574722691
+          },
+          {
+            "label_index": 7,
+            "positives": 372,
+            "auroc": 0.7587144785353879,
+            "ap": 0.47678047882108976
+          },
+          {
+            "label_index": 8,
+            "positives": 439,
+            "auroc": 0.9116966319557437,
+            "ap": 0.7569603534164324
+          }
+        ]
+      },
+      "3": {
+        "auroc": 0.8112184328606796,
+        "ap": 0.4138295158943744,
+        "primary": 0.612523974377527,
+        "per_class": [
+          {
+            "label_index": 0,
+            "positives": 59,
+            "auroc": 0.6936949152542372,
+            "ap": 0.14833445008637935
+          },
+          {
+            "label_index": 1,
+            "positives": 72,
+            "auroc": 0.8536949861764926,
+            "ap": 0.34505160038650384
+          },
+          {
+            "label_index": 2,
+            "positives": 81,
+            "auroc": 0.820428005813662,
+            "ap": 0.21493910914062112
+          },
+          {
+            "label_index": 3,
+            "positives": 121,
+            "auroc": 0.7543879814710515,
+            "ap": 0.23585386194393426
+          },
+          {
+            "label_index": 4,
+            "positives": 215,
+            "auroc": 0.8830633997785161,
+            "ap": 0.5233004459489436
+          },
+          {
+            "label_index": 5,
+            "positives": 350,
+            "auroc": 0.8005648115325534,
+            "ap": 0.4911024455414115
+          },
+          {
+            "label_index": 6,
+            "positives": 343,
+            "auroc": 0.8289042120607641,
+            "ap": 0.5476132899960747
+          },
+          {
+            "label_index": 7,
+            "positives": 372,
+            "auroc": 0.755063818608401,
+            "ap": 0.4622147356429721
+          },
+          {
+            "label_index": 8,
+            "positives": 439,
+            "auroc": 0.9111637650504394,
+            "ap": 0.7560557043625293
+          }
+        ]
+      },
+      "4": {
+        "auroc": 0.8117826129350472,
+        "ap": 0.414052533732296,
+        "primary": 0.6129175733336716,
+        "per_class": [
+          {
+            "label_index": 0,
+            "positives": 59,
+            "auroc": 0.6971073446327685,
+            "ap": 0.14915090272191928
+          },
+          {
+            "label_index": 1,
+            "positives": 72,
+            "auroc": 0.8532933572442651,
+            "ap": 0.34280191869601356
+          },
+          {
+            "label_index": 2,
+            "positives": 81,
+            "auroc": 0.8200855343390301,
+            "ap": 0.2149280467449499
+          },
+          {
+            "label_index": 3,
+            "positives": 121,
+            "auroc": 0.754790284945804,
+            "ap": 0.2365912081250392
+          },
+          {
+            "label_index": 4,
+            "positives": 215,
+            "auroc": 0.8834890642303432,
+            "ap": 0.5242357603065029
+          },
+          {
+            "label_index": 5,
+            "positives": 350,
+            "auroc": 0.8010445468509985,
+            "ap": 0.4909532450796219
+          },
+          {
+            "label_index": 6,
+            "positives": 343,
+            "auroc": 0.8290240908393434,
+            "ap": 0.5476856229772343
+          },
+          {
+            "label_index": 7,
+            "positives": 372,
+            "auroc": 0.7557160456921307,
+            "ap": 0.4630558133989737
+          },
+          {
+            "label_index": 8,
+            "positives": 439,
+            "auroc": 0.9114932476407419,
+            "ap": 0.7570702855404091
+          }
+        ]
+      }
+    },
+    "draft": {
+      "1": {
+        "auroc": 0.8086604535873393,
+        "ap": 0.4145043802221844,
+        "primary": 0.6115824169047619,
+        "per_class": [
+          {
+            "label_index": 0,
+            "positives": 59,
+            "auroc": 0.7064858757062147,
+            "ap": 0.17197676138192852
+          },
+          {
+            "label_index": 1,
+            "positives": 72,
+            "auroc": 0.8258798475678099,
+            "ap": 0.31208366117263614
+          },
+          {
+            "label_index": 2,
+            "positives": 81,
+            "auroc": 0.8201356521158054,
+            "ap": 0.20644599263396704
+          },
+          {
+            "label_index": 3,
+            "positives": 121,
+            "auroc": 0.7420228968149059,
+            "ap": 0.22004281140502077
+          },
+          {
+            "label_index": 4,
+            "positives": 215,
+            "auroc": 0.8870570321151716,
+            "ap": 0.5509921662714451
+          },
+          {
+            "label_index": 5,
+            "positives": 350,
+            "auroc": 0.8043944227815195,
+            "ap": 0.486601551423267
+          },
+          {
+            "label_index": 6,
+            "positives": 343,
+            "auroc": 0.8294988108025164,
+            "ap": 0.5621678111091127
+          },
+          {
+            "label_index": 7,
+            "positives": 372,
+            "auroc": 0.7530833582447845,
+            "ap": 0.4679333688685413
+          },
+          {
+            "label_index": 8,
+            "positives": 439,
+            "auroc": 0.9093861861373251,
+            "ap": 0.7522952977337407
+          }
+        ]
+      },
+      "2": {
+        "auroc": 0.8110879071447582,
+        "ap": 0.4187112592211598,
+        "primary": 0.614899583182959,
+        "per_class": [
+          {
+            "label_index": 0,
+            "positives": 59,
+            "auroc": 0.7110621468926553,
+            "ap": 0.1656514799112973
+          },
+          {
+            "label_index": 1,
+            "positives": 72,
+            "auroc": 0.8211350220428902,
+            "ap": 0.31107949810071145
+          },
+          {
+            "label_index": 2,
+            "positives": 81,
+            "auroc": 0.8178302343841362,
+            "ap": 0.20769090266515122
+          },
+          {
+            "label_index": 3,
+            "positives": 121,
+            "auroc": 0.7554971896228693,
+            "ap": 0.23453588908642775
+          },
+          {
+            "label_index": 4,
+            "positives": 215,
+            "auroc": 0.8882267441860465,
+            "ap": 0.5618956580075943
+          },
+          {
+            "label_index": 5,
+            "positives": 350,
+            "auroc": 0.8065674110835401,
+            "ap": 0.4973117155804115
+          },
+          {
+            "label_index": 6,
+            "positives": 343,
+            "auroc": 0.8296522556390977,
+            "ap": 0.5572244119878387
+          },
+          {
+            "label_index": 7,
+            "positives": 372,
+            "auroc": 0.7589228288538015,
+            "ap": 0.47727285699090016
+          },
+          {
+            "label_index": 8,
+            "positives": 439,
+            "auroc": 0.9108973315977872,
+            "ap": 0.755738920660106
+          }
+        ]
+      },
+      "3": {
+        "auroc": 0.8110104859735601,
+        "ap": 0.41307853715166215,
+        "primary": 0.6120445115626111,
+        "per_class": [
+          {
+            "label_index": 0,
+            "positives": 59,
+            "auroc": 0.6928022598870056,
+            "ap": 0.1449818699600314
+          },
+          {
+            "label_index": 1,
+            "positives": 72,
+            "auroc": 0.8519483673316894,
+            "ap": 0.34119783513888896
+          },
+          {
+            "label_index": 2,
+            "positives": 81,
+            "auroc": 0.8197597687899898,
+            "ap": 0.21457184340190627
+          },
+          {
+            "label_index": 3,
+            "positives": 121,
+            "auroc": 0.7554109817354223,
+            "ap": 0.2376357900993094
+          },
+          {
+            "label_index": 4,
+            "positives": 215,
+            "auroc": 0.8829803433001108,
+            "ap": 0.5230872539316642
+          },
+          {
+            "label_index": 5,
+            "positives": 350,
+            "auroc": 0.8011130804679193,
+            "ap": 0.49210754335220624
+          },
+          {
+            "label_index": 6,
+            "positives": 343,
+            "auroc": 0.8289138023630505,
+            "ap": 0.5460262601852621
+          },
+          {
+            "label_index": 7,
+            "positives": 372,
+            "auroc": 0.7547965866782617,
+            "ap": 0.4618806486323298
+          },
+          {
+            "label_index": 8,
+            "positives": 439,
+            "auroc": 0.911369183208591,
+            "ap": 0.7562177896633614
+          }
+        ]
+      },
+      "4": {
+        "auroc": 0.8115464723964302,
+        "ap": 0.413143514612414,
+        "primary": 0.6123449935044221,
+        "per_class": [
+          {
+            "label_index": 0,
+            "positives": 59,
+            "auroc": 0.695728813559322,
+            "ap": 0.14485635009514952
+          },
+          {
+            "label_index": 1,
+            "positives": 72,
+            "auroc": 0.851462676529926,
+            "ap": 0.33935290245989563
+          },
+          {
+            "label_index": 2,
+            "positives": 81,
+            "auroc": 0.8195760036084798,
+            "ap": 0.21431726235711007
+          },
+          {
+            "label_index": 3,
+            "positives": 121,
+            "auroc": 0.7558937459051254,
+            "ap": 0.23795995034664558
+          },
+          {
+            "label_index": 4,
+            "positives": 215,
+            "auroc": 0.8834336932447397,
+            "ap": 0.5241433893154682
+          },
+          {
+            "label_index": 5,
+            "positives": 350,
+            "auroc": 0.8015526409074796,
+            "ap": 0.49120437819786383
+          },
+          {
+            "label_index": 6,
+            "positives": 343,
+            "auroc": 0.8290216932637717,
+            "ap": 0.5462868579549927
+          },
+          {
+            "label_index": 7,
+            "positives": 372,
+            "auroc": 0.755466931180984,
+            "ap": 0.46303657477024907
+          },
+          {
+            "label_index": 8,
+            "positives": 439,
+            "auroc": 0.9117820533680442,
+            "ap": 0.7571339660143512
+          }
+        ]
+      }
+    }
+  },
+  "difference_draft_minus_full": {
+    "1": {
+      "auroc": -0.00012676446953407972,
+      "ap": -0.0006750725980325112,
+      "primary": -0.0004009185337832122,
+      "max_abs_probability": 0.10434317588806152,
+      "mean_abs_probability": 0.003619407769292593,
+      "per_class": [
+        {
+          "label_index": 0,
+          "auroc": -0.0003615819209039639,
+          "ap": -0.0025239412439320152
+        },
+        {
+          "label_index": 1,
+          "auroc": 0.0007005155794664875,
+          "ap": -0.00257228317742908
+        },
+        {
+          "label_index": 2,
+          "auroc": -0.0002547653652751336,
+          "ap": -0.0006504264410967242
+        },
+        {
+          "label_index": 3,
+          "auroc": -0.0003333371647951111,
+          "ap": 0.00019307486926398165
+        },
+        {
+          "label_index": 4,
+          "auroc": -5.8831672203774055e-05,
+          "ap": -0.0006785895672358766
+        },
+        {
+          "label_index": 5,
+          "auroc": -0.00024577572964668004,
+          "ap": -0.0008541580328351173
+        },
+        {
+          "label_index": 6,
+          "auroc": 0.0001546436243670124,
+          "ap": 0.0006825086965757121
+        },
+        {
+          "label_index": 7,
+          "auroc": -3.397016061090774e-05,
+          "ap": 0.000986840686637902
+        },
+        {
+          "label_index": 8,
+          "auroc": -0.000707777416205646,
+          "ap": -0.0006586791722418273
+        }
+      ]
+    },
+    "2": {
+      "auroc": -0.0003674732523843982,
+      "ap": -0.0008854185275227744,
+      "primary": -0.0006264458899535308,
+      "max_abs_probability": 0.0884304940700531,
+      "mean_abs_probability": 0.002765913028270006,
+      "per_class": [
+        {
+          "label_index": 0,
+          "auroc": -0.001536723163841791,
+          "ap": -0.002907817489942649
+        },
+        {
+          "label_index": 1,
+          "auroc": -0.0007191959949188753,
+          "ap": -0.004636249982210183
+        },
+        {
+          "label_index": 2,
+          "auroc": -0.0006222957282947528,
+          "ap": 0.0002962308388183288
+        },
+        {
+          "label_index": 3,
+          "auroc": 0.000531615305923161,
+          "ap": -0.0005876462285172024
+        },
+        {
+          "label_index": 4,
+          "auroc": -0.00030107973421922285,
+          "ap": 0.0005742572751344932
+        },
+        {
+          "label_index": 5,
+          "auroc": -0.00022686990428932852,
+          "ap": 0.000242676160381039
+        },
+        {
+          "label_index": 6,
+          "auroc": 0.0001582399877242402,
+          "ap": -0.0002211627348522871
+        },
+        {
+          "label_index": 7,
+          "auroc": 0.00020835031841359708,
+          "ap": 0.0004923781698104035
+        },
+        {
+          "label_index": 8,
+          "auroc": -0.0007993003579565006,
+          "ap": -0.0012214327563264682
+        }
+      ]
+    },
+    "3": {
+      "auroc": -0.0002079468871195589,
+      "ap": -0.0007509787427122383,
+      "primary": -0.0004794628149159541,
+      "max_abs_probability": 0.08997577428817749,
+      "mean_abs_probability": 0.003216687822714448,
+      "per_class": [
+        {
+          "label_index": 0,
+          "auroc": -0.0008926553672315984,
+          "ap": -0.0033525801263479538
+        },
+        {
+          "label_index": 1,
+          "auroc": -0.001746618844803205,
+          "ap": -0.003853765247614882
+        },
+        {
+          "label_index": 2,
+          "auroc": -0.0006682370236722468,
+          "ap": -0.0003672657387148448
+        },
+        {
+          "label_index": 3,
+          "auroc": 0.0010230002643708547,
+          "ap": 0.0017819281553751454
+        },
+        {
+          "label_index": 4,
+          "auroc": -8.305647840534114e-05,
+          "ap": -0.00021319201727942882
+        },
+        {
+          "label_index": 5,
+          "auroc": 0.0005482689353658587,
+          "ap": 0.0010050978107947195
+        },
+        {
+          "label_index": 6,
+          "auroc": 9.590302286310859e-06,
+          "ap": -0.0015870298108126013
+        },
+        {
+          "label_index": 7,
+          "auroc": -0.00026723193013933333,
+          "ap": -0.0003340870106423033
+        },
+        {
+          "label_index": 8,
+          "auroc": 0.00020541815815156017,
+          "ap": 0.00016208530083205996
+        }
+      ]
+    },
+    "4": {
+      "auroc": -0.00023614053861698014,
+      "ap": -0.0009090191198820041,
+      "primary": -0.0005725798292495199,
+      "max_abs_probability": 0.08547699451446533,
+      "mean_abs_probability": 0.003071956569328904,
+      "per_class": [
+        {
+          "label_index": 0,
+          "auroc": -0.0013785310734464318,
+          "ap": -0.004294552626769754
+        },
+        {
+          "label_index": 1,
+          "auroc": -0.0018306807143391168,
+          "ap": -0.00344901623611793
+        },
+        {
+          "label_index": 2,
+          "auroc": -0.0005095307305502672,
+          "ap": -0.0006107843878398189
+        },
+        {
+          "label_index": 3,
+          "auroc": 0.0011034609593213451,
+          "ap": 0.0013687422216063783
+        },
+        {
+          "label_index": 4,
+          "auroc": -5.5370985603486744e-05,
+          "ap": -9.237099103465152e-05
+        },
+        {
+          "label_index": 5,
+          "auroc": 0.0005080940564811121,
+          "ap": 0.00025113311824193074
+        },
+        {
+          "label_index": 6,
+          "auroc": -2.397575571633226e-06,
+          "ap": -0.001398765022241677
+        },
+        {
+          "label_index": 7,
+          "auroc": -0.0002491145111467308,
+          "ap": -1.9238628724660423e-05
+        },
+        {
+          "label_index": 8,
+          "auroc": 0.00028880572730227705,
+          "ap": 6.368047394211818e-05
+        }
+      ]
+    }
+  }
+}

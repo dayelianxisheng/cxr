@@ -19,8 +19,16 @@ Set-Location -LiteralPath $Project
 while(@(Get-CimInstance Win32_Process | Where-Object {$_.Name -match 'powershell' -and $_.CommandLine -match '[\\/]convnext_tiny_windows.ps1'}).Count -gt 0){
  Write-Host "[$(Get-Date -Format o)] Waiting for active Tiny queue";Start-Sleep 30
 }
-& "$Project\queues\convnext_tiny_windows.ps1" -Project $Project
-if($LASTEXITCODE -ne 0){throw 'Tiny queue failed; inspect queue.log'}
-& "$Project\queues\pad_backbones_windows.ps1" -Project $Project
-
-Stop-Transcript
+# Each queue runs in its own PowerShell process, so a skip-only run
+# still supplies a fresh exit status to the orchestrator.
+try {
+    foreach ($queue in 'convnext_tiny_windows.ps1', 'pad_backbones_windows.ps1') {
+        $script = Join-Path (Join-Path $Project 'queues') $queue
+        & "$PSHOME\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File $script -Project $Project
+        $code = $LASTEXITCODE
+        Write-Host "[$(Get-Date -Format o)] $queue exited with code $code"
+        if ($code -ne 0) { throw "$queue failed with exit code $code; inspect queue.log" }
+    }
+} finally {
+    Stop-Transcript
+}

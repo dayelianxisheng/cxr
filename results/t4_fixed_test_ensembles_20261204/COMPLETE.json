@@ -1,0 +1,10 @@
+{
+  "studies": 1414,
+  "combinations": [
+    "previous_pair",
+    "best_2",
+    "best_3",
+    "best_4",
+    "four_under_500_estimated"
+  ]
+}
