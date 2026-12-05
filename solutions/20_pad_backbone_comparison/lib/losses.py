@@ -107,11 +107,19 @@ def ap_pairwise_ranking_loss(logits, targets, ap_only):
 
 
 class AsymmetricLoss(nn.Module):
-    def __init__(self, gamma_negative: float = 4.0, gamma_positive: float = 1.0, clip: float = 0.05):
+    def __init__(
+        self,
+        gamma_negative: float = 4.0,
+        gamma_positive: float = 1.0,
+        clip: float = 0.05,
+        class_prevalence: torch.Tensor | None = None,
+    ):
         super().__init__()
         self.gamma_negative = gamma_negative
         self.gamma_positive = gamma_positive
         self.clip = clip
+        # CheXFusion, equation 3: use separate positive and negative weights.
+        self.register_buffer("prevalence", class_prevalence)
 
     def forward(self, logits: torch.Tensor, targets: torch.Tensor) -> torch.Tensor:
         # Keep tiny probabilities/logarithms representable under FP16 autocast.
@@ -127,7 +135,26 @@ class AsymmetricLoss(nn.Module):
             focusing_base,
             self.gamma_positive * targets + self.gamma_negative * (1.0 - targets),
         )
+        if self.prevalence is not None:
+            class_weight = targets * (1.0 - self.prevalence).exp()
+            class_weight += (1.0 - targets) * self.prevalence.exp()
+            weights = weights * class_weight
         return -(loss * weights).mean()
+
+
+class RobustAsymmetricLoss(nn.Module):
+    """Multi-label RAL with the authors' defaults and a per-label mean reduction."""
+
+    def forward(self, logits: torch.Tensor, targets: torch.Tensor) -> torch.Tensor:
+        # WongiPark0628/RAL, Ralloss. Match the existing trainer's loss scale.
+        targets = targets.float()
+        p = logits.float().sigmoid()
+        p_negative = (1.05 - p).clamp(max=1.0)
+        positive_error = 1.0 - p.clamp_min(1e-8)
+        positive = p.clamp_min(1e-8).log() + positive_error - 1.25 * positive_error.square()
+        hill = (1.5 - p) * p.square() * (1.5 - p_negative)
+        negative = p_negative.clamp_min(1e-8).log() * hill * (1.0 - p_negative).pow(4)
+        return -(targets * positive + (1.0 - targets) * negative).mean()
 
 
 class DistributionBalancedLoss(nn.Module):

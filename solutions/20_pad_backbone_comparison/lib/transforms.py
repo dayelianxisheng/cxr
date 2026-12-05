@@ -113,9 +113,19 @@ def make_transforms(image_size: int, train: bool, normalization: str = "gray",
     elif resize_mode == "crop-pad-bicubic":
         steps = [CropBlackBorder(), PadToSquare(), transforms.Resize((image_size, image_size),
                  interpolation=transforms.InterpolationMode.BICUBIC, antialias=True)]
-    elif resize_mode == "pad-bicubic":
-        steps = [PadToSquare(), transforms.Resize((image_size, image_size),
-                 interpolation=transforms.InterpolationMode.BICUBIC, antialias=True)]
+    elif resize_mode in {"pad-bicubic", "pad-mild-rrc", "pad-random-clahe"}:
+        steps = []
+        if train and resize_mode == "pad-random-clahe":
+            steps.append(transforms.RandomApply([LightCLAHE()], p=0.3))
+        steps.extend([PadToSquare(), transforms.Resize((image_size, image_size),
+                      interpolation=transforms.InterpolationMode.BICUBIC, antialias=True)])
+        if train and resize_mode == "pad-mild-rrc":
+            steps.append(transforms.RandomApply([
+                transforms.RandomResizedCrop(
+                    image_size, scale=(0.90, 1.0), ratio=(1.0, 1.0),
+                    interpolation=transforms.InterpolationMode.BICUBIC, antialias=True,
+                )
+            ], p=0.5))
     elif resize_mode == "pad":
         steps = [PadToSquare(), transforms.Resize((image_size, image_size))]
     elif resize_mode == "crop-pad":
@@ -211,6 +221,16 @@ class SafetyPad:
         image = PadToSquare()(image)
         side = image.width
         return TF.pad(image, round(side * 0.1), fill=0)
+
+
+class LightCLAHE:
+    """Blend a mild local-contrast adjustment into the original grayscale image."""
+    def __call__(self, image):
+        import cv2
+
+        gray = image.convert("L")
+        enhanced = cv2.createCLAHE(clipLimit=1.5, tileGridSize=(8, 8)).apply(np.asarray(gray))
+        return Image.blend(gray, Image.fromarray(enhanced), 0.35)
 
 
 class MultiRepresentation:

@@ -42,6 +42,8 @@ class StudyClassifier(nn.Module):
         kwargs = {}
         if use_pretrained and config.pretrained_file:
             kwargs["pretrained_cfg_overlay"] = {"file": config.pretrained_file}
+            if str(config.pretrained_file).lower().endswith(".safetensors"):
+                kwargs["pretrained_cfg_overlay"]["custom_load"] = False
         if config.timm_name.startswith(("maxvit", "swin", "vit")):
             kwargs["img_size"] = config.image_size
         if config.timm_name.startswith("swin"):

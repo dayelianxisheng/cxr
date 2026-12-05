@@ -27,6 +27,7 @@ from lib.losses import (
     AsymmetricLoss,
     DistributionBalancedLoss,
     GroupDROLoss,
+    RobustAsymmetricLoss,
     ap_pairwise_ranking_loss,
     image_auxiliary_bce,
     per_study_bce,
@@ -281,7 +282,7 @@ def run_training(config: ModelConfig, build_model, argv: list[str] | None = None
     )
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--lr", type=float, default=config.learning_rate)
-    parser.add_argument("--loss", choices=("asl", "bce", "db"), default="asl")
+    parser.add_argument("--loss", choices=("asl", "weighted_asl", "ral", "bce", "db"), default="asl")
     parser.add_argument(
         "--bce-pos-weight", choices=("none", "sqrt"), default="none",
         help="sqrt uses sqrt(negative/positive), clipped to [1, 4], from training studies only",
@@ -309,7 +310,7 @@ def run_training(config: ModelConfig, build_model, argv: list[str] | None = None
         default=config.normalization,
     )
     parser.add_argument(
-        "--resize-mode", choices=("pad", "stretch", "crop-pad", "rrc", "pad-bicubic", "crop-pad-bicubic", "global-local", "clahe-pair", "pad-safe"),
+        "--resize-mode", choices=("pad", "stretch", "crop-pad", "rrc", "pad-bicubic", "crop-pad-bicubic", "global-local", "clahe-pair", "pad-safe", "pad-mild-rrc", "pad-random-clahe"),
         default=config.resize_mode,
     )
     parser.add_argument("--gradient-checkpointing", action="store_true")
@@ -878,12 +879,20 @@ def run_training(config: ModelConfig, build_model, argv: list[str] | None = None
     if ema_model is not None and args.init_checkpoint:
         ema_model.update_parameters(model)
     pos_weight = None
-    if args.loss == "asl":
-        if args.bce_pos_weight != "none":
-            parser.error("--bce-pos-weight requires --loss bce")
+    if args.loss != "bce" and args.bce_pos_weight != "none":
+        parser.error("--bce-pos-weight requires --loss bce")
+    if args.loss in {"asl", "weighted_asl"}:
+        prevalence = None
+        if args.loss == "weighted_asl":
+            labels = torch.stack([train_set.labels[key] for key in train_set.study_ids])
+            prevalence = labels.float().mean(0)
+            print(f"weighted_asl_train_prevalence={prevalence.tolist()}", flush=True)
         criterion = AsymmetricLoss(
             args.asl_gamma_negative, args.asl_gamma_positive, args.asl_clip,
-        )
+            class_prevalence=prevalence,
+        ).to(device)
+    elif args.loss == "ral":
+        criterion = RobustAsymmetricLoss()
     elif args.loss == "bce":
         if args.bce_pos_weight == "sqrt":
             labels = torch.stack([train_set.labels[key] for key in train_set.study_ids])
@@ -894,8 +903,6 @@ def run_training(config: ModelConfig, build_model, argv: list[str] | None = None
             print(f"bce_pos_weight={pos_weight.cpu().tolist()}", flush=True)
         criterion = nn.BCEWithLogitsLoss(pos_weight=pos_weight)
     else:
-        if args.bce_pos_weight != "none":
-            parser.error("--bce-pos-weight requires --loss bce")
         labels = torch.stack([train_set.labels[key] for key in train_set.study_ids])
         criterion = DistributionBalancedLoss(labels.sum(0), len(train_set)).to(device)
     group_dro = GroupDROLoss(5, args.group_dro_eta).to(device) if args.group_dro_weight else None
