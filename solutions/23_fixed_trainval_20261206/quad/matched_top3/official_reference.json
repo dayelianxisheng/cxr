@@ -1,0 +1,16 @@
+{
+  "train": {
+    "file_sha256": "40aef27d6d23a57810568891a87faa9eb82eb220cf793098b44b9a3ed4c77f30",
+    "content_sha256": "e954b99f47a40145784488e92649c785beafddd8005faf905b28817df288bc25",
+    "images": 43445,
+    "studies": 26513,
+    "subjects": 16826
+  },
+  "valid": {
+    "file_sha256": "e5987e7ae426f61b5ebe72f12534daacf2c9e11964edf9db7566c015811e4a60",
+    "content_sha256": "60e8edc3162278ddb047924275d849171cb37806c74610fff29ba43c842033b9",
+    "images": 2568,
+    "studies": 1559,
+    "subjects": 443
+  }
+}

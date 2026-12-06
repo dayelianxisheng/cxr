@@ -1,0 +1,9 @@
+{
+  "caformer_s36": {
+    "path": "../weights/caformer_s36.safetensors",
+    "sha256": "55fba8ec2b74df19e3cd8aff6788047b86983945ee0c9c9d69c19ac4ccc2afb6",
+    "source": "timm/caformer_s36.sail_in22k_ft_in1k_384",
+    "license": "Apache-2.0",
+    "pretraining": "ImageNet-22K -> ImageNet-1K"
+  }
+}
